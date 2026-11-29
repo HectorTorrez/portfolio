@@ -1,8 +1,18 @@
+import type { PointerEvent } from "react";
+
 import { CopyEmailButton } from "./copy-email-button";
 import { focusRing } from "./focus-ring";
 import { useLocaleContent } from "./locale-context";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
+
+function handleFooterPointerMove(event: PointerEvent<HTMLElement>) {
+	const rect = event.currentTarget.getBoundingClientRect();
+	const x = event.clientX - rect.left;
+	const y = event.clientY - rect.top;
+	event.currentTarget.style.setProperty("--mx", `${x.toFixed(0)}px`);
+	event.currentTarget.style.setProperty("--my", `${y.toFixed(0)}px`);
+}
 
 export function SiteFooter() {
 	const { portfolio, ui } = useLocaleContent();
@@ -25,14 +35,16 @@ export function SiteFooter() {
 	return (
 		<footer
 			id="contact"
-			className="contact-spotlight scroll-mt-24 border-border-subtle border-t"
+			onPointerMove={handleFooterPointerMove}
+			className="engage-footer contact-spotlight scroll-mt-24 border-border-subtle border-t"
 		>
+			<div aria-hidden="true" className="engage-grid" />
 			<div className="portfolio-column relative py-20 md:py-28">
 				<Reveal>
 					<SectionHeading id="contact-heading">
 						{ui.sections.contact}
 					</SectionHeading>
-					<p className="editorial-display mt-6 max-w-2xl text-balance text-3xl sm:text-4xl md:text-5xl">
+					<p className="engage-title mt-6 max-w-2xl text-balance text-text-primary">
 						{ui.contact.title}
 					</p>
 					<p className="mt-4 max-w-lg text-pretty text-base text-text-muted leading-relaxed">
