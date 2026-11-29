@@ -16,20 +16,20 @@ export function SkillsSection() {
 					{ui.sections.skills}
 				</SectionHeading>
 			</Reveal>
-			<ul className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
+			<dl className="divide-y divide-border-subtle border-border-subtle border-y">
 				{portfolio.skillGroups.map((group, index) => (
-					<li key={group.label}>
-						<Reveal delay={index * 45}>
-							<h3 className="font-mono text-[11px] text-text-faint uppercase tracking-wider">
+					<Reveal key={group.label} delay={index * 45}>
+						<div className="grid grid-cols-1 gap-1.5 py-3.5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+							<dt className="font-mono text-[11.5px] text-text-faint uppercase tracking-wider">
 								{group.label}
-							</h3>
-							<p className="mt-1 text-pretty text-sm text-text-muted leading-relaxed">
+							</dt>
+							<dd className="text-pretty text-sm text-text-muted leading-relaxed">
 								{group.items.join(" · ")}
-							</p>
-						</Reveal>
-					</li>
+							</dd>
+						</div>
+					</Reveal>
 				))}
-			</ul>
+			</dl>
 		</section>
 	);
 }
