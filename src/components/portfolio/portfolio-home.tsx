@@ -8,7 +8,6 @@ import { ProjectsSection } from "./projects-section";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { SkillsSection } from "./skills-section";
-import { UntangleSection } from "./untangle-section";
 
 type PortfolioHomeProps = {
 	locale: Locale;
@@ -35,7 +34,6 @@ function PortfolioHomeContent() {
 
 			<main id="main-content" className="overflow-x-clip">
 				<HeroSection />
-				<UntangleSection />
 				<ProjectsSection />
 				<ExperienceSection />
 				<SkillsSection />
