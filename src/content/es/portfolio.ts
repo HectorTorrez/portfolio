@@ -4,6 +4,7 @@ import {
 	knowledgeHubProject,
 	portfolioLinks,
 	portfolioSiteBase,
+	portfolioSkillGroupsBase,
 	portfolioSkills,
 } from "../shared";
 import type { PortfolioContent, PortfolioMeta, PortfolioSite } from "../types";
@@ -26,11 +27,20 @@ export const portfolio: PortfolioContent = {
 	name: "Hector Torrez",
 	headline: "Ingeniero de software full-stack",
 	heroSubtitle:
-		"Me gusta construir productos y cuidar los detalles que hacen que usarlos se sienta bien.",
+		"Construyo productos web con React, TypeScript y Node.js, cuidando los detalles que hacen que usarlos se sienta bien.",
 	heroSupportingText:
-		"Desde la primera idea hasta el producto en manos de las personas.",
+		"Desde la primera idea hasta el producto en producción para ERP, logística, e-commerce y SaaS.",
 	location: "El Salvador",
 	skills: portfolioSkills,
+	skillGroups: [
+		{ label: "Frontend", items: portfolioSkillGroupsBase.frontend },
+		{ label: "Backend", items: portfolioSkillGroupsBase.backend },
+		{ label: "Datos", items: portfolioSkillGroupsBase.data },
+		{
+			label: "Infraestructura",
+			items: portfolioSkillGroupsBase.infrastructure,
+		},
+	],
 	experience: [
 		{
 			company: "JDK Tech",
@@ -78,6 +88,8 @@ export const portfolio: PortfolioContent = {
 		...knowledgeHubProject,
 		description:
 			"Un espacio donde los equipos pueden consultar sus documentos y encontrar respuestas claras, con referencias a la información original.",
+		highlight:
+			"Búsqueda semántica con pgvector, citas directas a fragmentos fuente y procesamiento asíncrono con Redis.",
 		category: "Conocimiento · IA",
 	},
 	projects: [
@@ -85,12 +97,16 @@ export const portfolio: PortfolioContent = {
 			...kiloraProject,
 			description:
 				"Un historial de servicios compartido entre propietarios de vehículos y talleres en El Salvador. Los talleres gestionan órdenes y cotizaciones asistidas por IA, mientras los propietarios conservan su historial de mantenimiento, incluso al cambiar de taller.",
+			highlight:
+				"Aislamiento de precios y notas privadas por taller desde la API, cotizaciones asistidas por IA y reportes de reventa compartibles.",
 			category: "Automotriz · IA",
 		},
 		{
 			...blinkProject,
 			description:
 				"Notas siempre a mano, sin interrumpir lo que estás haciendo. Una pequeña ventana flotante para capturar ideas y volver al trabajo.",
+			highlight:
+				"App nativa en SwiftUI con ventana flotante siempre accesible y atajo global para capturar notas sin perder el foco.",
 			category: "Productividad · macOS",
 		},
 	],

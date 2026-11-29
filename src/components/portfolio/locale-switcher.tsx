@@ -11,9 +11,14 @@ type LocaleSwitcherProps = {
 
 export function LocaleSwitcher({ locale }: LocaleSwitcherProps) {
 	const { ui } = useLocaleContent();
-	const hash = useRouterState({
-		select: (state) => state.location.hash,
+	const { pathname, hash } = useRouterState({
+		select: (state) => ({
+			pathname: state.location.pathname,
+			hash: state.location.hash,
+		}),
 	});
+	const isProjectsPage =
+		pathname === `/${locale}/projects` || pathname === `/${locale}/projects/`;
 
 	return (
 		<fieldset className="m-0 flex min-w-0 items-center gap-1 border-0 p-0 text-xs text-text-muted">
@@ -26,7 +31,7 @@ export function LocaleSwitcher({ locale }: LocaleSwitcherProps) {
 						</span>
 					) : null}
 					<Link
-						to="/$locale"
+						to={isProjectsPage ? "/$locale/projects" : "/$locale"}
 						params={{ locale: loc }}
 						hash={hash || undefined}
 						aria-current={loc === locale ? "page" : undefined}

@@ -8,7 +8,7 @@ import { lazy, Suspense } from "react";
 
 import { ThemeProvider } from "#/components/portfolio/theme-provider";
 import { localeFromPathname } from "#/content/locales";
-import { LIGHT_THEME_COLOR, themeInitScript } from "#/lib/theme";
+import { DARK_THEME_COLOR, themeInitScript } from "#/lib/theme";
 
 import appCss from "../styles.css?url";
 
@@ -32,7 +32,7 @@ export const Route = createRootRoute({
 			},
 			{
 				name: "theme-color",
-				content: LIGHT_THEME_COLOR,
+				content: DARK_THEME_COLOR,
 			},
 		],
 		links: [
@@ -44,7 +44,7 @@ export const Route = createRootRoute({
 			},
 			{
 				rel: "stylesheet",
-				href: "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap",
+				href: "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap",
 			},
 			{
 				rel: "stylesheet",

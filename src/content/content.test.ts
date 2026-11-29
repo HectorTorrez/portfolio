@@ -24,4 +24,22 @@ describe("content", () => {
 			);
 		}
 	});
+
+	it("keeps skillGroups aligned with skills in every locale", () => {
+		for (const locale of locales) {
+			const { skills, skillGroups } = getContent(locale).portfolio;
+			const grouped = skillGroups.flatMap((group) => group.items);
+			expect(grouped).toEqual([...skills]);
+		}
+	});
+
+	it("includes stack and highlight for every project", () => {
+		for (const locale of locales) {
+			const { featuredProject, projects } = getContent(locale).portfolio;
+			for (const project of [featuredProject, ...projects]) {
+				expect(project.stack.length).toBeGreaterThan(0);
+				expect(project.highlight.trim().length).toBeGreaterThan(0);
+			}
+		}
+	});
 });

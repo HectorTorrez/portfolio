@@ -4,44 +4,57 @@ import { useLocaleContent } from "./locale-context";
 export function HeroSection() {
 	const { portfolio, ui } = useLocaleContent();
 
+	const links = [
+		{ href: portfolio.links.github, label: ui.hero.github },
+		{ href: portfolio.links.linkedIn, label: ui.hero.linkedIn },
+		{ href: portfolio.links.resume, label: ui.hero.resume },
+	] as const;
+
 	return (
 		<section
 			id="top"
 			aria-labelledby="hero-heading"
-			className="portfolio-column py-16 md:py-28"
+			className="essay-column pt-8 pb-12 sm:pt-10 sm:pb-14"
 		>
-			<div className="relative max-w-3xl">
-				<p className="editorial-label">
-					{portfolio.headline} · {portfolio.location}
-				</p>
+			<div className="stagger-children space-y-4">
 				<h1
 					id="hero-heading"
-					className="editorial-display mt-7 text-balance text-5xl text-text-primary sm:text-6xl md:text-7xl"
+					className="text-pretty font-medium text-[15px] text-text-primary leading-relaxed sm:text-base"
 				>
-					{portfolio.name}
-				</h1>
-				<p className="mt-6 max-w-2xl text-pretty text-xl text-text-primary leading-relaxed md:text-3xl md:leading-snug">
 					{portfolio.heroSubtitle}
-				</p>
-				<p className="mt-4 max-w-xl text-pretty text-base text-text-muted leading-relaxed">
+				</h1>
+				<p className="text-pretty text-[15px] text-text-muted leading-[1.7]">
 					{portfolio.heroSupportingText}
 				</p>
-				<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-					<a
-						href="#projects"
-						className={`pressable inline-flex min-h-12 items-center gap-3 rounded-full bg-text-primary px-6 font-medium text-sm text-surface-base hover:opacity-85 ${focusRing}`}
-					>
-						{ui.hero.viewProjects}
-						<span aria-hidden>↓</span>
-					</a>
-					<a
-						href="#contact"
-						className={`editorial-link inline-flex min-h-12 items-center gap-2 text-sm ${focusRing}`}
-					>
-						{ui.hero.emailMe}
-						<span aria-hidden>↗</span>
-					</a>
-				</div>
+				<ul className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1 text-sm">
+					{links.map((link) => (
+						<li key={link.href}>
+							<a
+								href={link.href}
+								target="_blank"
+								rel="noopener noreferrer"
+								className={`editorial-link group inline-flex min-h-11 items-center gap-1 text-text-muted underline decoration-border-strong hover:text-text-primary hover:opacity-100 ${focusRing}`}
+							>
+								{link.label}
+								<span
+									aria-hidden
+									className="arrow-up-right text-xs text-text-faint group-hover:text-text-primary"
+								>
+									↗
+								</span>
+								<span className="sr-only"> {ui.a11y.opensInNewTab}</span>
+							</a>
+						</li>
+					))}
+					<li>
+						<a
+							href="#contact"
+							className={`editorial-link inline-flex min-h-11 items-center text-text-muted underline decoration-border-strong hover:text-text-primary hover:opacity-100 ${focusRing}`}
+						>
+							{ui.hero.emailMe}
+						</a>
+					</li>
+				</ul>
 			</div>
 		</section>
 	);

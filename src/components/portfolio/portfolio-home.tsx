@@ -32,7 +32,7 @@ function PortfolioHomeContent() {
 
 			<SiteHeader />
 
-			<main id="main-content" className="overflow-x-hidden">
+			<main id="main-content" className="overflow-x-clip">
 				<HeroSection />
 				<ProjectsSection />
 				<ExperienceSection />

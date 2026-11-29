@@ -30,9 +30,16 @@ export type ProjectEntry = {
 	name: string;
 	slug: string;
 	description: string;
+	highlight: string;
 	url?: string;
 	sources?: readonly ProjectSource[];
 	category: string;
+	stack: readonly string[];
+};
+
+export type SkillGroup = {
+	label: string;
+	items: readonly string[];
 };
 
 export type PortfolioLinks = {
@@ -49,10 +56,11 @@ export type PortfolioContent = {
 	heroSupportingText: string;
 	location: string;
 	skills: readonly string[];
+	skillGroups: readonly SkillGroup[];
 	experience: ExperienceEntry[];
-	/** Lead project, shown on the home page */
+	/** Lead project, highlighted first in the projects section */
 	featuredProject: ProjectEntry;
-	/** Remaining projects, listed on the projects page */
+	/** Remaining projects, shown alongside the featured project */
 	projects: ProjectEntry[];
 	education: EducationEntry[];
 	links: PortfolioLinks;
@@ -126,13 +134,11 @@ export type UiStrings = {
 		copyAria: (email: string) => string;
 	};
 	projects: {
-		visitProject: (name: string) => string;
 		liveDemo: string;
 		source: string;
 		frontend: string;
 		backend: string;
 		featured: string;
-		viewAll: string;
 	};
 	projectsPage: {
 		label: string;

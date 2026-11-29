@@ -1,7 +1,7 @@
 import { CopyEmailButton } from "./copy-email-button";
 import { focusRing } from "./focus-ring";
 import { useLocaleContent } from "./locale-context";
-import { SectionHeading } from "./section-heading";
+import { Reveal } from "./reveal";
 
 export function SiteFooter() {
 	const { portfolio, ui } = useLocaleContent();
@@ -22,48 +22,47 @@ export function SiteFooter() {
 	] as const;
 
 	return (
-		<footer
-			id="contact"
-			className="section-reveal scroll-mt-24 portfolio-column py-16 md:py-24"
-		>
-			<div className="border-t border-border-strong pt-10">
-				<SectionHeading id="contact-heading">
-					{ui.sections.contact}
-				</SectionHeading>
-				<p className="editorial-display mt-6 max-w-xl text-balance text-3xl md:text-5xl">
-					{ui.contact.title}
-				</p>
-				<p className="mt-4 max-w-lg text-pretty text-text-muted leading-relaxed">
-					{ui.contact.blurb}
-				</p>
-				<a
-					href={`mailto:${portfolio.links.email}`}
-					className={`editorial-link mt-6 inline-flex min-h-11 max-w-full items-center break-all text-lg underline decoration-border-strong ${focusRing}`}
-				>
-					{portfolio.links.email}
-				</a>
-				<ul className="mt-6 flex flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-1">
-					<li className="flex items-center">
-						<CopyEmailButton email={portfolio.links.email} />
-					</li>
-					{links.map((link) => (
-						<li key={link.href} className="flex items-center">
+		<footer id="contact" className="essay-column scroll-mt-20 pt-10 pb-20">
+			<Reveal>
+				<div className="border-border-subtle border-t pt-8">
+					<p className="text-pretty text-sm text-text-muted leading-relaxed">
+						{ui.contact.blurb}
+					</p>
+					<div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+						<div className="flex flex-wrap items-center gap-x-4 gap-y-1">
 							<a
-								href={link.href}
-								target="_blank"
-								rel="noopener noreferrer"
-								className={`editorial-link inline-flex min-h-11 items-center gap-1 text-sm text-text-muted hover:text-text-primary hover:opacity-100 ${focusRing}`}
+								href={`mailto:${portfolio.links.email}`}
+								className={`editorial-link inline-flex min-h-11 items-center text-sm text-text-primary underline decoration-border-strong ${focusRing}`}
 							>
-								{link.label}
-								<span aria-hidden className="text-text-faint">
-									↗
-								</span>
-								<span className="sr-only"> {ui.a11y.opensInNewTab}</span>
+								{portfolio.links.email}
 							</a>
-						</li>
-					))}
-				</ul>
-			</div>
+							<CopyEmailButton email={portfolio.links.email} />
+						</div>
+
+						<ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
+							{links.map((link) => (
+								<li key={link.href}>
+									<a
+										href={link.href}
+										target="_blank"
+										rel="noopener noreferrer"
+										className={`editorial-link group inline-flex min-h-11 items-center gap-1 text-[13px] text-text-muted hover:text-text-primary hover:opacity-100 ${focusRing}`}
+									>
+										{link.label}
+										<span
+											aria-hidden
+											className="arrow-up-right text-xs text-text-faint group-hover:text-text-primary"
+										>
+											↗
+										</span>
+										<span className="sr-only"> {ui.a11y.opensInNewTab}</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+			</Reveal>
 		</footer>
 	);
 }

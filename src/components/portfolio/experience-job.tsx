@@ -3,22 +3,18 @@ import type { ExperienceEntry } from "#/content/types";
 export function ExperienceJob({ job }: { job: ExperienceEntry }) {
 	return (
 		<article>
-			<header className="flex flex-col gap-1 xl:flex-row xl:items-baseline xl:justify-between xl:gap-4">
+			<header className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
 				<div>
-					<h3 className="font-medium text-base text-text-primary md:text-lg">
-						{job.role}
-					</h3>
-					<p className="mt-0.5 text-sm text-text-muted">
+					<h3 className="font-medium text-[15px] text-text-primary">
 						{job.company}
-						{job.location ? (
-							<>
-								<span className="text-text-faint"> · </span>
-								{job.location}
-							</>
-						) : null}
-					</p>
+						<span className="font-normal text-text-faint"> · </span>
+						<span className="font-normal text-text-muted">{job.role}</span>
+					</h3>
+					{job.location ? (
+						<p className="text-xs text-text-faint">{job.location}</p>
+					) : null}
 				</div>
-				<p className="shrink-0 text-text-faint text-sm tabular-nums">
+				<p className="shrink-0 font-mono text-text-faint text-xs tabular-nums">
 					<time dateTime={job.startDateTime}>{job.start}</time>
 					{" — "}
 					{job.endDateTime ? (
@@ -28,7 +24,7 @@ export function ExperienceJob({ job }: { job: ExperienceEntry }) {
 					)}
 				</p>
 			</header>
-			<ul className="mt-4 list-disc space-y-2 pl-5 marker:text-text-faint">
+			<ul className="mt-3 list-disc space-y-1.5 pl-4 marker:text-text-faint">
 				{job.highlights.map((item) => (
 					<li
 						key={item}

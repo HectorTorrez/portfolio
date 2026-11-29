@@ -10,15 +10,12 @@ export function SectionHeading({
 	description,
 }: SectionHeadingProps) {
 	return (
-		<div>
-			<h2
-				id={id}
-				className="font-medium text-2xl tracking-tight text-text-primary"
-			>
+		<div className="mb-4">
+			<h2 id={id} className="font-medium text-[13px] text-text-faint">
 				{children}
 			</h2>
 			{description ? (
-				<p className="mt-3 max-w-xs text-sm text-text-muted leading-relaxed">
+				<p className="mt-1 text-sm text-text-muted leading-relaxed">
 					{description}
 				</p>
 			) : null}

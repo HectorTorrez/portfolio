@@ -25,7 +25,7 @@ export function ProjectSourceLinks({ project }: { project: ProjectEntry }) {
 						{labels[source.kind]}
 						<span
 							aria-hidden
-							className="text-text-faint text-sm transition-colors duration-150 ease-out group-hover:text-text-primary"
+							className="arrow-up-right text-text-faint text-sm group-hover:text-text-primary"
 						>
 							↗
 						</span>

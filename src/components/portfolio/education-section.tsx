@@ -1,4 +1,5 @@
 import { useLocaleContent } from "./locale-context";
+import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 
 export function EducationSection() {
@@ -8,23 +9,31 @@ export function EducationSection() {
 		<section
 			id="education"
 			aria-labelledby="education-heading"
-			className="section-reveal scroll-mt-24 portfolio-column section-layout py-12 md:py-20"
+			className="essay-column scroll-mt-20 py-10"
 		>
-			<SectionHeading id="education-heading">
-				{ui.sections.education}
-			</SectionHeading>
-			<ul className="section-body flex flex-col gap-6">
-				{portfolio.education.map((edu) => (
+			<Reveal>
+				<SectionHeading id="education-heading">
+					{ui.sections.education}
+				</SectionHeading>
+			</Reveal>
+			<ul className="flex flex-col gap-4">
+				{portfolio.education.map((edu, index) => (
 					<li key={`${edu.institution}-${edu.period}`}>
-						<article>
-							<h3 className="font-medium text-base text-text-primary md:text-lg">
-								{edu.credential}
-							</h3>
-							<p className="mt-1 text-sm text-text-muted">{edu.institution}</p>
-							<p className="mt-1 text-text-faint text-sm tabular-nums">
-								{edu.period}
-							</p>
-						</article>
+						<Reveal delay={index * 55}>
+							<article className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+								<div>
+									<h3 className="font-medium text-sm text-text-primary">
+										{edu.credential}
+									</h3>
+									<p className="text-[13px] text-text-muted">
+										{edu.institution}
+									</p>
+								</div>
+								<p className="shrink-0 font-mono text-text-faint text-xs tabular-nums">
+									{edu.period}
+								</p>
+							</article>
+						</Reveal>
 					</li>
 				))}
 			</ul>

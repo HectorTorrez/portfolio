@@ -58,13 +58,11 @@ export const ui: UiStrings = {
 		copyAria: (email) => `Copiar correo ${email}`,
 	},
 	projects: {
-		visitProject: (name) => `Visitar ${name} (se abre en una nueva pestaña)`,
 		liveDemo: "Explorar proyecto",
 		source: "Código",
 		frontend: "Frontend",
 		backend: "Backend",
 		featured: "Proyecto destacado",
-		viewAll: "Ver todos los proyectos",
 	},
 	projectsPage: {
 		label: "Proyectos",

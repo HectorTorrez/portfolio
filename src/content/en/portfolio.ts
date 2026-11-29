@@ -4,6 +4,7 @@ import {
 	knowledgeHubProject,
 	portfolioLinks,
 	portfolioSiteBase,
+	portfolioSkillGroupsBase,
 	portfolioSkills,
 } from "../shared";
 import type { PortfolioContent, PortfolioMeta, PortfolioSite } from "../types";
@@ -25,10 +26,17 @@ export const portfolio: PortfolioContent = {
 	name: "Hector Torrez",
 	headline: "Full-stack software engineer",
 	heroSubtitle:
-		"I like building products and caring for the details that make them feel good to use.",
-	heroSupportingText: "From the first idea to a product in people’s hands.",
+		"I build web products with React, TypeScript, and Node.js, caring for the details that make them feel good to use.",
+	heroSupportingText:
+		"From the first idea to production across ERP, logistics, e-commerce, and SaaS.",
 	location: "El Salvador",
 	skills: portfolioSkills,
+	skillGroups: [
+		{ label: "Frontend", items: portfolioSkillGroupsBase.frontend },
+		{ label: "Backend", items: portfolioSkillGroupsBase.backend },
+		{ label: "Data", items: portfolioSkillGroupsBase.data },
+		{ label: "Infrastructure", items: portfolioSkillGroupsBase.infrastructure },
+	],
 	experience: [
 		{
 			company: "JDK Tech",
@@ -76,6 +84,8 @@ export const portfolio: PortfolioContent = {
 		...knowledgeHubProject,
 		description:
 			"A place for teams to ask questions about their documents and find clear answers, with references to the original information.",
+		highlight:
+			"Semantic search with pgvector, inline source citations, and async document processing with Redis.",
 		category: "Knowledge · AI",
 	},
 	projects: [
@@ -83,12 +93,16 @@ export const portfolio: PortfolioContent = {
 			...kiloraProject,
 			description:
 				"A shared service history for vehicle owners and workshops in El Salvador. Workshops manage orders and AI-assisted quotes, while owners keep their maintenance records wherever they go.",
+			highlight:
+				"Per-workshop privacy boundaries enforced at the API layer, AI-assisted quotes, and shareable resale reports.",
 			category: "Automotive · AI",
 		},
 		{
 			...blinkProject,
 			description:
 				"Notes within reach, without breaking your flow. A small floating window to capture an idea and get back to work.",
+			highlight:
+				"Native SwiftUI floating utility window with a global shortcut to capture notes without losing focus.",
 			category: "Productivity · macOS",
 		},
 	],

@@ -3,6 +3,7 @@ import type { ProjectEntry } from "#/content/types";
 import { focusRing } from "./focus-ring";
 import { useLocaleContent } from "./locale-context";
 import { ProjectSourceLinks } from "./project-source-links";
+import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 
 export function ProjectArticle({
@@ -11,45 +12,50 @@ export function ProjectArticle({
 }: {
 	project: ProjectEntry;
 	headingLevel?: "h2" | "h3";
+	featured?: boolean;
 }) {
 	const { ui } = useLocaleContent();
 	const Heading = headingLevel;
 
 	return (
-		<article className="border-t border-border-strong pt-7">
-			<Heading className="font-medium text-2xl tracking-tight text-text-primary md:text-3xl">
-				{project.url ? (
-					<a
-						href={project.url}
-						target="_blank"
-						rel="noopener noreferrer"
-						className={`editorial-link inline-flex min-h-11 items-center gap-3 ${focusRing}`}
-						aria-label={ui.projects.visitProject(project.name)}
-					>
-						{project.name}
-						<span aria-hidden className="text-lg text-text-faint">
-							↗
-						</span>
-					</a>
-				) : (
-					project.name
-				)}
-			</Heading>
-			<p className="mt-3 max-w-xl text-pretty text-base text-text-muted leading-relaxed md:text-lg">
+		<article className="essay-row group">
+			<div className="flex items-baseline justify-between gap-4">
+				<Heading className="font-medium text-[15px] text-text-primary">
+					{project.name}
+				</Heading>
+				<span className="shrink-0 font-mono text-[11px] text-text-faint">
+					{project.category}
+				</span>
+			</div>
+
+			<p className="mt-1.5 text-pretty text-sm text-text-muted leading-relaxed">
 				{project.description}
 			</p>
-			<p className="mt-5 text-sm text-text-faint">{project.category}</p>
-			<ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+
+			<p className="mt-1.5 text-pretty text-[13px] text-text-faint leading-relaxed">
+				{project.highlight}
+			</p>
+
+			<p className="mt-2 font-mono text-[11.5px] text-text-faint">
+				{project.stack.join(" · ")}
+			</p>
+
+			<ul className="mt-1 flex flex-wrap gap-x-4 gap-y-0 text-[13px]">
 				{project.url ? (
 					<li>
 						<a
 							href={project.url}
 							target="_blank"
 							rel="noopener noreferrer"
-							className={`editorial-link inline-flex min-h-11 items-center gap-2 ${focusRing}`}
+							className={`editorial-link group/link inline-flex min-h-11 items-center gap-1 text-text-primary underline decoration-border-strong ${focusRing}`}
 						>
 							{ui.projects.liveDemo}
-							<span aria-hidden>↗</span>
+							<span
+								aria-hidden
+								className="arrow-up-right text-xs text-text-faint"
+							>
+								↗
+							</span>
 							<span className="sr-only"> {ui.a11y.opensInNewTab}</span>
 						</a>
 					</li>
@@ -61,32 +67,29 @@ export function ProjectArticle({
 }
 
 export function ProjectsSection() {
-	const { locale, portfolio, ui } = useLocaleContent();
+	const { portfolio, ui } = useLocaleContent();
+	const allProjects = [portfolio.featuredProject, ...portfolio.projects];
 
 	return (
 		<section
 			id="projects"
 			aria-labelledby="projects-heading"
-			className="section-reveal scroll-mt-24 portfolio-column section-layout py-12 md:py-20"
+			className="essay-column scroll-mt-20 py-10"
 		>
-			<SectionHeading
-				id="projects-heading"
-				description={ui.sections.projectsBlurb}
-			>
-				{ui.sections.projects}
-			</SectionHeading>
-			<div className="section-body">
-				<ProjectArticle project={portfolio.featuredProject} />
-				{portfolio.projects.length > 0 ? (
-					<a
-						href={`/${locale}/projects`}
-						className={`editorial-link mt-6 inline-flex min-h-11 items-center gap-3 text-sm ${focusRing}`}
-					>
-						{ui.projects.viewAll}
-						<span aria-hidden>→</span>
-					</a>
-				) : null}
-			</div>
+			<Reveal>
+				<SectionHeading id="projects-heading">
+					{ui.sections.projects}
+				</SectionHeading>
+			</Reveal>
+			<ul className="flex flex-col gap-2">
+				{allProjects.map((project, index) => (
+					<li key={project.slug}>
+						<Reveal delay={index * 55}>
+							<ProjectArticle project={project} />
+						</Reveal>
+					</li>
+				))}
+			</ul>
 		</section>
 	);
 }
