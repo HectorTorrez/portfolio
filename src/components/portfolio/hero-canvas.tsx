@@ -172,7 +172,6 @@ export function HeroCanvas() {
 
 			const isDark = document.documentElement.dataset.theme === "dark";
 			const fg = isDark ? "244, 244, 245" : "24, 24, 27";
-			const accent = isDark ? "74, 222, 128" : "22, 163, 74";
 
 			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 			ctx.clearRect(0, 0, width, height);
@@ -307,16 +306,16 @@ export function HeroCanvas() {
 			const hp = project(HUB[0], HUB[1], HUB[2], rotY, rotX, radius, cx, cy);
 			if (hp.z > -0.15) {
 				if (!reducedMotion) {
-					const ringT = (elapsed * 0.7) % 1;
+					const ringT = (elapsed * 0.65) % 1;
 					ctx.beginPath();
 					ctx.arc(hp.sx, hp.sy, 4 + ringT * 14, 0, Math.PI * 2);
-					ctx.strokeStyle = `rgba(${accent}, ${(1 - ringT) * 0.55})`;
-					ctx.lineWidth = 1.2;
+					ctx.strokeStyle = `rgba(${fg}, ${(1 - ringT) * 0.42})`;
+					ctx.lineWidth = 1.1;
 					ctx.stroke();
 				}
 				ctx.beginPath();
-				ctx.arc(hp.sx, hp.sy, 3.8, 0, Math.PI * 2);
-				ctx.fillStyle = `rgba(${accent}, 0.95)`;
+				ctx.arc(hp.sx, hp.sy, 3.6, 0, Math.PI * 2);
+				ctx.fillStyle = `rgba(${fg}, 0.95)`;
 				ctx.fill();
 			}
 

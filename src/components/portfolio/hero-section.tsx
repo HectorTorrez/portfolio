@@ -25,22 +25,9 @@ export function HeroSection() {
 
 				<div className="portfolio-column relative pt-4 pb-12 sm:pt-6 lg:pointer-events-none lg:py-16">
 					<div className="stagger-children max-w-2xl lg:pointer-events-auto lg:w-fit">
-						<p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-border-subtle bg-surface-overlay/85 px-3.5 py-1.5 text-xs text-text-muted backdrop-blur-sm">
-							<span aria-hidden className="status-dot size-2 shrink-0">
-								<span className="size-1.5 rounded-full bg-accent-status" />
-							</span>
-							<span className="font-medium text-text-primary">
-								{ui.hero.status}
-							</span>
-							<span aria-hidden className="text-text-faint">
-								·
-							</span>
-							<span>{ui.hero.workArrangement}</span>
-						</p>
-
 						<h1
 							id="hero-heading"
-							className="editorial-display mt-7 max-w-[680px] text-balance text-4xl text-text-primary sm:text-5xl md:text-[3.5rem] md:leading-[1.04]"
+							className="editorial-display max-w-[680px] text-balance text-4xl text-text-primary sm:text-5xl md:text-[3.5rem] md:leading-[1.04]"
 						>
 							{portfolio.heroSubtitle}
 						</h1>
@@ -59,28 +46,26 @@ export function HeroSection() {
 									{portfolio.name}
 								</span>
 								<span className="text-text-faint text-xs leading-snug">
-									{portfolio.headline} · {portfolio.location}
+									{portfolio.headline} · {portfolio.location} ·{" "}
+									{ui.hero.workArrangement}
 								</span>
 							</div>
 						</div>
 
 						<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
 							<a
-								href="#projects"
-								className={`pressable group inline-flex min-h-12 items-center gap-3 rounded-full bg-text-primary px-6 font-medium text-sm text-surface-base hover:opacity-90 ${focusRing}`}
-							>
-								{ui.hero.viewProjects}
-								<span aria-hidden className="arrow-down">
-									↓
-								</span>
-							</a>
-							<a
 								href="#contact"
-								className={`editorial-link group inline-flex min-h-12 items-center gap-2 font-medium text-sm ${focusRing}`}
+								className={`pressable inline-flex min-h-11 items-center rounded-md bg-text-primary px-5 py-2.5 font-medium text-sm text-surface-base hover:opacity-90 ${focusRing}`}
 							>
 								{ui.hero.emailMe}
-								<span aria-hidden className="arrow-up-right text-text-faint">
-									↗
+							</a>
+							<a
+								href="#projects"
+								className={`editorial-link group inline-flex min-h-11 items-center gap-2 text-sm text-text-muted hover:text-text-primary hover:opacity-100 ${focusRing}`}
+							>
+								{ui.hero.viewProjects}
+								<span aria-hidden className="arrow-right">
+									→
 								</span>
 							</a>
 						</div>
@@ -92,7 +77,7 @@ export function HeroSection() {
 										href={link.href}
 										target="_blank"
 										rel="noopener noreferrer"
-										className={`editorial-link group inline-flex min-h-11 items-center gap-1.5 text-text-muted hover:text-text-primary hover:opacity-100 ${focusRing}`}
+										className={`editorial-link group inline-flex min-h-11 items-center gap-1.5 text-text-faint hover:text-text-primary hover:opacity-100 ${focusRing}`}
 									>
 										{link.label}
 										<span

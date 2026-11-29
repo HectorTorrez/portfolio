@@ -51,19 +51,17 @@ export function SiteFooter() {
 						{ui.contact.blurb}
 					</p>
 
-					<div className="mt-8 flex flex-wrap items-center gap-4">
+					<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
 						<a
 							href={`mailto:${portfolio.links.email}`}
-							className={`pressable group inline-flex min-h-12 max-w-full items-center gap-2.5 rounded-full bg-text-primary px-6 font-medium text-sm text-surface-base break-all hover:opacity-90 ${focusRing}`}
+							className={`pressable group inline-flex min-h-11 max-w-full items-center gap-2 rounded-md bg-text-primary px-5 py-2.5 font-medium text-sm text-surface-base break-all hover:opacity-90 ${focusRing}`}
 						>
 							{portfolio.links.email}
 							<span aria-hidden className="arrow-up-right">
 								↗
 							</span>
 						</a>
-						<div className="inline-flex items-center rounded-full border border-border-subtle bg-surface-overlay px-4">
-							<CopyEmailButton email={portfolio.links.email} />
-						</div>
+						<CopyEmailButton email={portfolio.links.email} />
 					</div>
 				</Reveal>
 

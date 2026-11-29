@@ -56,13 +56,11 @@ html[data-theme="dark"] {
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
-    filter: blur(4px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
@@ -72,27 +70,6 @@ html[data-theme="dark"] {
   }
   to {
     transform: scaleX(1);
-  }
-}
-
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes status-ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  75%,
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
   }
 }
 
@@ -214,66 +191,33 @@ body {
 /* Cross-browser scroll reveal (driven by Reveal component) */
 .reveal-item {
   opacity: 0;
-  transform: translateY(16px);
-  filter: blur(4px);
+  transform: translateY(12px);
   transition:
-    opacity 560ms var(--ease-out),
-    transform 560ms var(--ease-out),
-    filter 560ms var(--ease-out);
+    opacity 480ms var(--ease-out),
+    transform 480ms var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .reveal-item[data-visible="true"] {
   opacity: 1;
   transform: translateY(0);
-  filter: blur(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal-item {
     opacity: 1;
     transform: none;
-    filter: none;
     transition: none;
   }
 }
 
 .signature-line {
   transform-origin: left center;
-  animation: draw-line-x 0.6s var(--ease-out) 0.26s both;
-}
-
-.geo-orbit {
-  transform-origin: 300px 300px;
-  animation: spin-slow 72s linear infinite;
-}
-
-.geo-orbit-reverse {
-  transform-origin: 300px 300px;
-  animation: spin-slow 110s linear infinite reverse;
-}
-
-.status-dot {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.status-dot::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background-color: var(--color-accent-status);
-  animation: status-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  animation: draw-line-x 0.55s var(--ease-out) 0.22s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .signature-line,
-  .geo-orbit,
-  .geo-orbit-reverse,
-  .status-dot::before {
+  .signature-line {
     animation: none;
   }
 }
@@ -341,68 +285,15 @@ body {
   }
 }
 
-/* Elevated editorial cards with interactive cursor sheen */
+/* Flat architectural project panels — hairline borders, no glow or bounce */
 .editorial-card {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--color-surface-overlay);
-  border: 1px solid var(--color-border-subtle);
-  box-shadow: var(--shadow-card);
-  --card-x: 50%;
-  --card-y: 0%;
-  transition:
-    border-color 220ms var(--ease-out),
-    box-shadow 220ms var(--ease-out),
-    transform 220ms var(--ease-out);
-}
-
-.editorial-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    360px circle at var(--card-x) var(--card-y),
-    rgb(24 24 27 / 0.045),
-    transparent 65%
-  );
-  transition: opacity 240ms var(--ease-out);
-}
-
-html[data-theme="dark"] .editorial-card::before {
-  background: radial-gradient(
-    360px circle at var(--card-x) var(--card-y),
-    rgb(255 255 255 / 0.065),
-    transparent 65%
-  );
+  border-top: 1px solid var(--color-border-strong);
+  transition: border-color 180ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .editorial-card:hover {
-    border-color: var(--color-border-strong);
-    box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.14);
-    transform: translateY(-2px);
-  }
-
-  .editorial-card:hover::before {
-    opacity: 1;
-  }
-
-  html[data-theme="dark"] .editorial-card:hover {
-    box-shadow: 0 16px 32px -12px rgb(0 0 0 / 0.55);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .editorial-card {
-    transition: border-color 150ms ease;
-  }
-  .editorial-card:hover {
-    transform: none;
-  }
-  .editorial-card::before {
-    display: none;
+    border-top-color: var(--color-text-primary);
   }
 }
 

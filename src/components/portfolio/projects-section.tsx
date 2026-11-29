@@ -1,5 +1,3 @@
-import type { PointerEvent } from "react";
-
 import type { ProjectEntry } from "#/content/types";
 
 import { focusRing } from "./focus-ring";
@@ -7,14 +5,6 @@ import { useLocaleContent } from "./locale-context";
 import { ProjectSourceLinks } from "./project-source-links";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
-
-function handleCardPointerMove(event: PointerEvent<HTMLElement>) {
-	const rect = event.currentTarget.getBoundingClientRect();
-	const x = event.clientX - rect.left;
-	const y = event.clientY - rect.top;
-	event.currentTarget.style.setProperty("--card-x", `${x.toFixed(0)}px`);
-	event.currentTarget.style.setProperty("--card-y", `${y.toFixed(0)}px`);
-}
 
 export function ProjectArticle({
 	project,
@@ -29,24 +19,15 @@ export function ProjectArticle({
 	const Heading = headingLevel;
 
 	return (
-		<article
-			onPointerMove={handleCardPointerMove}
-			className={`editorial-card flex h-full flex-col justify-between rounded-2xl ${
-				featured ? "p-7 sm:p-9" : "p-6 sm:p-7"
-			}`}
-		>
+		<article className="editorial-card flex h-full flex-col justify-between pt-7">
 			<div>
-				<div className="flex flex-wrap items-center justify-between gap-2">
-					<p className="editorial-label">{project.category}</p>
-					{featured ? (
-						<span className="rounded-full border border-border-subtle bg-surface-raised px-2.5 py-0.5 font-medium text-[0.7rem] text-text-muted tracking-wide">
-							{ui.projects.featured}
-						</span>
-					) : null}
-				</div>
+				<p className="editorial-label">
+					{featured ? `${ui.projects.featured} · ` : ""}
+					{project.category}
+				</p>
 
 				<Heading
-					className={`mt-4 font-medium tracking-tight text-text-primary ${
+					className={`mt-3 font-medium tracking-tight text-text-primary ${
 						featured ? "text-2xl md:text-3xl" : "text-xl md:text-2xl"
 					}`}
 				>
@@ -62,17 +43,10 @@ export function ProjectArticle({
 				</p>
 			</div>
 
-			<div className="mt-6 border-border-subtle border-t pt-5">
-				<ul className="flex flex-wrap gap-1.5">
-					{project.stack.map((tech) => (
-						<li
-							key={tech}
-							className="rounded-full border border-border-subtle bg-surface-raised/70 px-2.5 py-0.5 text-text-muted text-xs"
-						>
-							{tech}
-						</li>
-					))}
-				</ul>
+			<div className="mt-6">
+				<p className="text-text-faint text-xs leading-relaxed">
+					{project.stack.join(" · ")}
+				</p>
 				<ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
 					{project.url ? (
 						<li>
@@ -114,15 +88,15 @@ export function ProjectsSection() {
 					{ui.sections.projects}
 				</SectionHeading>
 			</Reveal>
-			<div className="section-body flex flex-col gap-6">
+			<div className="section-body flex flex-col gap-12">
 				<Reveal delay={60}>
 					<ProjectArticle project={portfolio.featuredProject} featured />
 				</Reveal>
 				{portfolio.projects.length > 0 ? (
-					<ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+					<ul className="grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-2">
 						{portfolio.projects.map((project, index) => (
 							<li key={project.slug} className="h-full">
-								<Reveal delay={100 + index * 90} className="h-full">
+								<Reveal delay={90 + index * 80} className="h-full">
 									<ProjectArticle project={project} />
 								</Reveal>
 							</li>
