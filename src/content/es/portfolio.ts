@@ -27,9 +27,9 @@ export const portfolio: PortfolioContent = {
 	name: "Hector Torrez",
 	headline: "Ingeniero de software full-stack",
 	heroSubtitle:
-		"Construyo productos web con React, TypeScript y Node.js, cuidando los detalles que hacen que usarlos se sienta bien.",
+		"Construyo productos y herramientas digitales de principio a fin, cuidando los detalles que hacen que usarlos se sienta bien.",
 	heroSupportingText:
-		"Desde la primera idea hasta el producto en producción para ERP, logística, e-commerce y SaaS.",
+		"Full-stack con TypeScript, React y Node.js en ERP, logística y SaaS — y explorando IA aplicada, Go y macOS en proyectos propios.",
 	location: "El Salvador",
 	skills: portfolioSkills,
 	skillGroups: [
