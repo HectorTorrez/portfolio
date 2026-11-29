@@ -24,38 +24,48 @@ export function SiteFooter() {
 	return (
 		<footer
 			id="contact"
-			className="section-reveal scroll-mt-24 portfolio-column py-16 md:py-24"
+			className="contact-spotlight section-reveal scroll-mt-24 border-border-subtle border-t"
 		>
-			<div className="border-t border-border-strong pt-10">
+			<div className="portfolio-column relative py-20 md:py-28">
 				<SectionHeading id="contact-heading">
 					{ui.sections.contact}
 				</SectionHeading>
-				<p className="editorial-display mt-6 max-w-xl text-balance text-3xl md:text-5xl">
+				<p className="editorial-display mt-6 max-w-2xl text-balance text-3xl sm:text-4xl md:text-5xl">
 					{ui.contact.title}
 				</p>
-				<p className="mt-4 max-w-lg text-pretty text-text-muted leading-relaxed">
+				<p className="mt-4 max-w-lg text-pretty text-base text-text-muted leading-relaxed">
 					{ui.contact.blurb}
 				</p>
-				<a
-					href={`mailto:${portfolio.links.email}`}
-					className={`editorial-link mt-6 inline-flex min-h-11 max-w-full items-center break-all text-lg underline decoration-border-strong ${focusRing}`}
-				>
-					{portfolio.links.email}
-				</a>
-				<ul className="mt-6 flex flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-1">
-					<li className="flex items-center">
+
+				<div className="mt-8 flex flex-wrap items-center gap-4">
+					<a
+						href={`mailto:${portfolio.links.email}`}
+						className={`pressable group inline-flex min-h-12 max-w-full items-center gap-2.5 rounded-full bg-text-primary px-6 font-medium text-sm text-surface-base break-all hover:opacity-90 ${focusRing}`}
+					>
+						{portfolio.links.email}
+						<span aria-hidden className="arrow-up-right">
+							↗
+						</span>
+					</a>
+					<div className="inline-flex items-center rounded-full border border-border-subtle bg-surface-overlay px-4">
 						<CopyEmailButton email={portfolio.links.email} />
-					</li>
+					</div>
+				</div>
+
+				<ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-1 border-border-subtle border-t pt-6">
 					{links.map((link) => (
 						<li key={link.href} className="flex items-center">
 							<a
 								href={link.href}
 								target="_blank"
 								rel="noopener noreferrer"
-								className={`editorial-link inline-flex min-h-11 items-center gap-1 text-sm text-text-muted hover:text-text-primary hover:opacity-100 ${focusRing}`}
+								className={`editorial-link group inline-flex min-h-11 items-center gap-1.5 text-sm text-text-muted hover:text-text-primary hover:opacity-100 ${focusRing}`}
 							>
 								{link.label}
-								<span aria-hidden className="text-text-faint">
+								<span
+									aria-hidden
+									className="arrow-up-right text-text-faint group-hover:text-text-primary"
+								>
 									↗
 								</span>
 								<span className="sr-only"> {ui.a11y.opensInNewTab}</span>

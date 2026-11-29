@@ -52,17 +52,24 @@ function ProjectsPageContent() {
 						</p>
 					</header>
 
-					<ul className="stagger-children mt-12 grid grid-cols-1 gap-x-12 gap-y-10 md:mt-14 md:grid-cols-2 md:gap-y-14">
+					<ul className="stagger-children mt-12 grid grid-cols-1 gap-6 md:mt-14 md:grid-cols-2">
 						{[portfolio.featuredProject, ...portfolio.projects].map(
-							(project) => (
-								<li key={project.slug}>
-									<ProjectArticle
-										project={project}
-										headingLevel="h2"
-										featured={project.slug === portfolio.featuredProject.slug}
-									/>
-								</li>
-							),
+							(project) => {
+								const isFeatured =
+									project.slug === portfolio.featuredProject.slug;
+								return (
+									<li
+										key={project.slug}
+										className={isFeatured ? "md:col-span-2" : "h-full"}
+									>
+										<ProjectArticle
+											project={project}
+											headingLevel="h2"
+											featured={isFeatured}
+										/>
+									</li>
+								);
+							},
 						)}
 					</ul>
 				</div>

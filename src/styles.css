@@ -226,8 +226,154 @@ body {
 
 @media (hover: hover) and (pointer: fine) {
   .editorial-link:hover {
-    opacity: 0.65;
+    opacity: 0.72;
   }
+}
+
+/* Directional arrow micro-interactions */
+.arrow-right,
+.arrow-up-right,
+.arrow-down {
+  display: inline-block;
+  transition: transform 180ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .arrow-right {
+    transform: translateX(3px);
+  }
+  .group:hover .arrow-up-right {
+    transform: translate(2px, -2px);
+  }
+  .group:hover .arrow-down {
+    transform: translateY(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-right,
+  .arrow-up-right,
+  .arrow-down {
+    transition: none;
+  }
+  .group:hover .arrow-right,
+  .group:hover .arrow-up-right,
+  .group:hover .arrow-down {
+    transform: none;
+  }
+}
+
+/* Elevated editorial cards */
+.editorial-card {
+  background-color: var(--color-surface-overlay);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-card:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.14);
+    transform: translateY(-2px);
+  }
+
+  html[data-theme="dark"] .editorial-card:hover {
+    box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-card {
+    transition: border-color 150ms ease;
+  }
+  .editorial-card:hover {
+    transform: none;
+  }
+}
+
+/* Minimalist architectural grid + interactive spotlight for the Hero */
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  --spot-x: 68%;
+  --spot-y: 36%;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(24 24 27 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(24 24 27 / 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 68% at var(--spot-x) var(--spot-y),
+    #000 0%,
+    rgb(0 0 0 / 0.35) 52%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    ellipse 72% 68% at var(--spot-x) var(--spot-y),
+    #000 0%,
+    rgb(0 0 0 / 0.35) 52%,
+    transparent 82%
+  );
+}
+
+html[data-theme="dark"] .hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+}
+
+.hero-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    620px circle at var(--spot-x) var(--spot-y),
+    rgb(24 24 27 / 0.045),
+    transparent 68%
+  );
+}
+
+html[data-theme="dark"] .hero-spotlight {
+  background: radial-gradient(
+    620px circle at var(--spot-x) var(--spot-y),
+    rgb(255 255 255 / 0.055),
+    transparent 68%
+  );
+}
+
+/* Closing contact spotlight */
+.contact-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    70% 55% at 50% 0%,
+    rgb(24 24 27 / 0.045),
+    transparent 72%
+  );
+}
+
+html[data-theme="dark"] .contact-spotlight::before {
+  background: radial-gradient(
+    70% 55% at 50% 0%,
+    rgb(255 255 255 / 0.05),
+    transparent 72%
+  );
 }
 
 /* Pressable controls — buttons, icon toggles, locale chips */

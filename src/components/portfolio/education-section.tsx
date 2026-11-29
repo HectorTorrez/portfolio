@@ -8,7 +8,7 @@ export function EducationSection() {
 		<section
 			id="education"
 			aria-labelledby="education-heading"
-			className="section-reveal scroll-mt-24 portfolio-column section-layout py-12 md:py-20"
+			className="section-reveal scroll-mt-24 portfolio-column section-layout border-border-subtle border-t py-16 md:py-24"
 		>
 			<SectionHeading id="education-heading">
 				{ui.sections.education}

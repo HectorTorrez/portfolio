@@ -81,7 +81,17 @@ export function SiteHeader() {
 	});
 	const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
 	const [menuOpen, setMenuOpen] = useState(false);
+	const [scrolled, setScrolled] = useState(false);
 	const mobileMenuId = useId();
+
+	useEffect(() => {
+		const onScroll = () => {
+			setScrolled(window.scrollY > 8);
+		};
+		onScroll();
+		window.addEventListener("scroll", onScroll, { passive: true });
+		return () => window.removeEventListener("scroll", onScroll);
+	}, []);
 
 	useEffect(() => {
 		if (!menuOpen) return;
@@ -101,7 +111,11 @@ export function SiteHeader() {
 	}));
 
 	return (
-		<header className="sticky top-0 z-50 bg-surface-base/80 backdrop-blur-md">
+		<header
+			className={`sticky top-0 z-50 border-b bg-surface-base/80 backdrop-blur-md transition-colors duration-200 ${
+				scrolled ? "border-border-subtle" : "border-transparent"
+			}`}
+		>
 			<div className="portfolio-column flex items-center justify-between gap-3 py-4">
 				{isHome ? (
 					<a
