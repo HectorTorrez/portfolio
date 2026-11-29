@@ -82,15 +82,26 @@ export function SiteHeader() {
 	const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
 	const [menuOpen, setMenuOpen] = useState(false);
 	const [scrolled, setScrolled] = useState(false);
+	const [scrollProgress, setScrollProgress] = useState(0);
 	const mobileMenuId = useId();
 
 	useEffect(() => {
 		const onScroll = () => {
-			setScrolled(window.scrollY > 8);
+			const y = window.scrollY;
+			setScrolled(y > 8);
+			const maxScroll =
+				document.documentElement.scrollHeight - window.innerHeight;
+			setScrollProgress(
+				maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0,
+			);
 		};
 		onScroll();
 		window.addEventListener("scroll", onScroll, { passive: true });
-		return () => window.removeEventListener("scroll", onScroll);
+		window.addEventListener("resize", onScroll, { passive: true });
+		return () => {
+			window.removeEventListener("scroll", onScroll);
+			window.removeEventListener("resize", onScroll);
+		};
 	}, []);
 
 	useEffect(() => {
@@ -217,6 +228,14 @@ export function SiteHeader() {
 					</ul>
 				</nav>
 			) : null}
+			<div
+				aria-hidden
+				className="pointer-events-none absolute inset-x-0 -bottom-px h-px origin-left bg-text-primary/40 transition-opacity duration-200"
+				style={{
+					transform: `scaleX(${scrollProgress})`,
+					opacity: scrolled ? 1 : 0,
+				}}
+			/>
 		</header>
 	);
 }

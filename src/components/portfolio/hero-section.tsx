@@ -7,6 +7,7 @@ export function HeroSection() {
 	const { portfolio, ui } = useLocaleContent();
 	const sectionRef = useRef<HTMLElement | null>(null);
 	const backdropRef = useRef<HTMLDivElement | null>(null);
+	const geoRef = useRef<SVGSVGElement | null>(null);
 
 	useEffect(() => {
 		const section = sectionRef.current;
@@ -32,6 +33,12 @@ export function HeroSection() {
 			currentY += (targetY - currentY) * 0.08;
 			backdrop.style.setProperty("--spot-x", `${currentX.toFixed(2)}%`);
 			backdrop.style.setProperty("--spot-y", `${currentY.toFixed(2)}%`);
+
+			if (geoRef.current) {
+				const offsetX = ((currentX - 50) / 50) * -14;
+				const offsetY = ((currentY - 50) / 50) * -10;
+				geoRef.current.style.transform = `translate3d(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px, 0)`;
+			}
 
 			if (
 				Math.abs(targetX - currentX) > 0.05 ||
@@ -89,61 +96,72 @@ export function HeroSection() {
 			<div ref={backdropRef} aria-hidden className="hero-backdrop">
 				<div className="hero-grid" />
 				<div className="hero-spotlight" />
-				<svg
-					aria-hidden="true"
-					viewBox="0 0 600 600"
-					fill="none"
-					className="pointer-events-none absolute -top-24 -right-24 hidden size-[540px] text-text-primary opacity-[0.045] md:block lg:top-1/2 lg:-right-16 lg:size-[620px] lg:-translate-y-1/2"
-				>
-					<circle
-						cx="300"
-						cy="300"
-						r="260"
-						stroke="currentColor"
-						strokeWidth="1"
-					/>
-					<circle
-						cx="300"
-						cy="300"
-						r="185"
-						stroke="currentColor"
-						strokeWidth="1"
-						strokeDasharray="4 6"
-					/>
-					<circle
-						cx="300"
-						cy="300"
-						r="110"
-						stroke="currentColor"
-						strokeWidth="1"
-					/>
-					<line
-						x1="40"
-						y1="300"
-						x2="560"
-						y2="300"
-						stroke="currentColor"
-						strokeWidth="1"
-					/>
-					<line
-						x1="300"
-						y1="40"
-						x2="300"
-						y2="560"
-						stroke="currentColor"
-						strokeWidth="1"
-					/>
-					<circle cx="300" cy="300" r="3" fill="currentColor" />
-				</svg>
+				<div className="pointer-events-none absolute -top-24 -right-24 hidden size-[540px] md:block lg:top-1/2 lg:-right-16 lg:size-[620px] lg:-translate-y-1/2">
+					<svg
+						ref={geoRef}
+						aria-hidden="true"
+						viewBox="0 0 600 600"
+						fill="none"
+						className="size-full text-text-primary opacity-[0.06] will-change-transform"
+					>
+						<g className="geo-orbit-reverse">
+							<circle
+								cx="300"
+								cy="300"
+								r="260"
+								stroke="currentColor"
+								strokeWidth="1"
+								strokeDasharray="12 10"
+							/>
+							<circle cx="560" cy="300" r="3" fill="currentColor" />
+						</g>
+						<g className="geo-orbit">
+							<circle
+								cx="300"
+								cy="300"
+								r="185"
+								stroke="currentColor"
+								strokeWidth="1"
+								strokeDasharray="4 6"
+							/>
+							<circle cx="300" cy="115" r="2.5" fill="currentColor" />
+						</g>
+						<circle
+							cx="300"
+							cy="300"
+							r="110"
+							stroke="currentColor"
+							strokeWidth="1"
+						/>
+						<line
+							x1="40"
+							y1="300"
+							x2="560"
+							y2="300"
+							stroke="currentColor"
+							strokeWidth="1"
+							opacity="0.6"
+						/>
+						<line
+							x1="300"
+							y1="40"
+							x2="300"
+							y2="560"
+							stroke="currentColor"
+							strokeWidth="1"
+							opacity="0.6"
+						/>
+						<circle cx="300" cy="300" r="3.5" fill="currentColor" />
+					</svg>
+				</div>
 			</div>
 
 			<div className="portfolio-column relative py-16 md:py-24 lg:py-20">
 				<div className="stagger-children max-w-3xl">
 					<p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-border-subtle bg-surface-overlay/85 px-3.5 py-1.5 text-xs text-text-muted backdrop-blur-sm">
-						<span
-							aria-hidden
-							className="size-1.5 shrink-0 rounded-full bg-accent-status"
-						/>
+						<span aria-hidden className="status-dot size-2 shrink-0">
+							<span className="size-1.5 rounded-full bg-accent-status" />
+						</span>
 						<span className="font-medium text-text-primary">
 							{ui.hero.status}
 						</span>
@@ -165,7 +183,10 @@ export function HeroSection() {
 					</p>
 
 					<div className="mt-7 flex items-center gap-4">
-						<span aria-hidden className="h-px w-8 shrink-0 bg-border-strong" />
+						<span
+							aria-hidden
+							className="signature-line h-px w-8 shrink-0 bg-border-strong"
+						/>
 						<div className="flex flex-col">
 							<span className="font-medium text-sm text-text-primary leading-snug">
 								{portfolio.name}
