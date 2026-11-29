@@ -21,7 +21,7 @@ export const portfolioSkillGroupsBase = {
 		"TanStack Start",
 		"TanStack Query",
 	],
-	backend: ["Node.js", "NestJS", "Express.js"],
+	backend: ["Node.js", "NestJS", "Express.js", "Go"],
 	data: ["SQL", "PostgreSQL", "Supabase"],
 	infrastructure: ["Cloudflare Workers", "AWS", "Docker"],
 } as const;
@@ -51,7 +51,6 @@ export const knowledgeHubProject = {
 		"Prisma",
 		"OpenAI",
 		"Redis",
-		"Railway",
 	],
 } as const;
 
