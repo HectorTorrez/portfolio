@@ -12,22 +12,25 @@ export const portfolioLinks: PortfolioLinks = {
 	resume: "/hector-torrez-cv.pdf",
 };
 
+export const portfolioSkillGroupsBase = {
+	frontend: [
+		"TypeScript",
+		"JavaScript",
+		"React",
+		"Next.js",
+		"TanStack Start",
+		"TanStack Query",
+	],
+	backend: ["Node.js", "NestJS", "Express.js"],
+	data: ["SQL", "PostgreSQL", "Supabase"],
+	infrastructure: ["Cloudflare Workers", "AWS", "Docker"],
+} as const;
+
 export const portfolioSkills = [
-	"TypeScript",
-	"JavaScript",
-	"React",
-	"Next.js",
-	"TanStack Start",
-	"TanStack Query",
-	"Node.js",
-	"NestJS",
-	"Express.js",
-	"SQL",
-	"PostgreSQL",
-	"Supabase",
-	"Cloudflare Workers",
-	"AWS",
-	"Docker",
+	...portfolioSkillGroupsBase.frontend,
+	...portfolioSkillGroupsBase.backend,
+	...portfolioSkillGroupsBase.data,
+	...portfolioSkillGroupsBase.infrastructure,
 ] as const;
 
 export const knowledgeHubProject = {
@@ -39,6 +42,16 @@ export const knowledgeHubProject = {
 			kind: "source",
 			href: "https://github.com/HectorTorrez/knowledgehub-ai",
 		},
+	],
+	stack: [
+		"NestJS",
+		"TanStack Start",
+		"PostgreSQL",
+		"pgvector",
+		"Prisma",
+		"OpenAI",
+		"Redis",
+		"Railway",
 	],
 } as const;
 
@@ -52,6 +65,7 @@ export const kiloraProject = {
 			href: "https://github.com/HectorTorrez/kilora",
 		},
 	],
+	stack: ["React", "TanStack Start", "Go", "PostgreSQL"],
 } as const;
 
 export const blinkProject = {
@@ -63,4 +77,5 @@ export const blinkProject = {
 			href: "https://github.com/HectorTorrez/nook-notes",
 		},
 	],
+	stack: ["SwiftUI", "Swift", "macOS"],
 } as const;

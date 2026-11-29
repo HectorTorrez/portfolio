@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+
 import type { Locale } from "#/content/locales";
 
 import { focusRing } from "./focus-ring";
@@ -32,12 +34,13 @@ function ProjectsPageContent() {
 
 			<main id="main-content" className="overflow-x-hidden">
 				<div className="portfolio-column pb-16 pt-10 md:pb-20 md:pt-14">
-					<a
-						href={`/${locale}`}
+					<Link
+						to="/$locale"
+						params={{ locale }}
 						className={`editorial-link inline-flex min-h-11 items-center text-sm text-text-muted ${focusRing}`}
 					>
 						← {copy.backHome}
-					</a>
+					</Link>
 
 					<header className="mt-8">
 						<p className="editorial-label">{copy.label}</p>
@@ -53,7 +56,11 @@ function ProjectsPageContent() {
 						{[portfolio.featuredProject, ...portfolio.projects].map(
 							(project) => (
 								<li key={project.slug}>
-									<ProjectArticle project={project} headingLevel="h2" />
+									<ProjectArticle
+										project={project}
+										headingLevel="h2"
+										featured={project.slug === portfolio.featuredProject.slug}
+									/>
 								</li>
 							),
 						)}

@@ -1,20 +1,76 @@
-import { useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
+
+import type { Locale } from "#/content/locales";
 
 import { focusRing } from "./focus-ring";
 import { useLocaleContent } from "./locale-context";
 import { LocaleSwitcher } from "./locale-switcher";
 import { ThemeToggle } from "./theme-toggle";
 
-function resolveNavHref(locale: string, href: string, isHome: boolean): string {
+function NavSectionLink({
+	locale,
+	href,
+	isHome,
+	isCurrent,
+	className,
+	onClick,
+	children,
+}: {
+	locale: Locale;
+	href: string;
+	isHome: boolean;
+	isCurrent: boolean;
+	className: string;
+	onClick?: () => void;
+	children: React.ReactNode;
+}) {
 	if (href.startsWith("#")) {
-		return isHome ? href : `/${locale}${href}`;
+		if (isHome) {
+			return (
+				<a href={href} onClick={onClick} className={className}>
+					{children}
+				</a>
+			);
+		}
+		return (
+			<Link
+				to="/$locale"
+				params={{ locale }}
+				hash={href.slice(1)}
+				onClick={onClick}
+				className={className}
+			>
+				{children}
+			</Link>
+		);
 	}
-	if (href.startsWith("/")) {
-		return `/${locale}${href}`;
+
+	if (href === "/projects") {
+		return (
+			<Link
+				to="/$locale/projects"
+				params={{ locale }}
+				aria-current={isCurrent ? "page" : undefined}
+				onClick={onClick}
+				className={className}
+			>
+				{children}
+			</Link>
+		);
 	}
-	return href;
+
+	return (
+		<a
+			href={href}
+			aria-current={isCurrent ? "page" : undefined}
+			onClick={onClick}
+			className={className}
+		>
+			{children}
+		</a>
+	);
 }
 
 export function SiteHeader() {
@@ -24,7 +80,6 @@ export function SiteHeader() {
 		select: (state) => state.location.pathname,
 	});
 	const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
-	const homeHref = isHome ? "#top" : `/${locale}#top`;
 	const [menuOpen, setMenuOpen] = useState(false);
 	const mobileMenuId = useId();
 
@@ -39,7 +94,6 @@ export function SiteHeader() {
 
 	const navItems = ui.nav.map((item) => ({
 		...item,
-		resolvedHref: resolveNavHref(locale, item.href, isHome),
 		isCurrent:
 			item.href.startsWith("/") &&
 			(pathname === `/${locale}${item.href}` ||
@@ -49,21 +103,34 @@ export function SiteHeader() {
 	return (
 		<header className="sticky top-0 z-50 bg-surface-base/80 backdrop-blur-md">
 			<div className="portfolio-column flex items-center justify-between gap-3 py-4">
-				<a
-					href={homeHref}
-					className={`editorial-link shrink-0 font-medium text-sm tracking-tight no-underline ${focusRing}`}
-				>
-					{firstName.toLowerCase()}
-				</a>
+				{isHome ? (
+					<a
+						href="#top"
+						className={`editorial-link shrink-0 font-medium text-sm tracking-tight no-underline ${focusRing}`}
+					>
+						{firstName.toLowerCase()}
+					</a>
+				) : (
+					<Link
+						to="/$locale"
+						params={{ locale }}
+						hash="top"
+						className={`editorial-link shrink-0 font-medium text-sm tracking-tight no-underline ${focusRing}`}
+					>
+						{firstName.toLowerCase()}
+					</Link>
+				)}
 
 				<div className="flex min-w-0 items-center gap-1 sm:gap-2">
 					<nav aria-label={ui.a11y.pageSections} className="min-w-0">
 						<ul className="flex items-center gap-0.5 sm:gap-1">
 							{navItems.map((item) => (
 								<li key={item.href} className="hidden sm:list-item">
-									<a
-										href={item.resolvedHref}
-										aria-current={item.isCurrent ? "page" : undefined}
+									<NavSectionLink
+										locale={locale}
+										href={item.href}
+										isHome={isHome}
+										isCurrent={item.isCurrent}
 										className={`editorial-link inline-flex min-h-11 items-center px-1.5 text-sm no-underline sm:px-2 ${focusRing} ${
 											item.isCurrent
 												? "text-text-primary"
@@ -71,7 +138,7 @@ export function SiteHeader() {
 										}`}
 									>
 										{item.label}
-									</a>
+									</NavSectionLink>
 								</li>
 							))}
 							<li>
@@ -117,9 +184,11 @@ export function SiteHeader() {
 					<ul className="flex flex-col">
 						{navItems.map((item) => (
 							<li key={item.href}>
-								<a
-									href={item.resolvedHref}
-									aria-current={item.isCurrent ? "page" : undefined}
+								<NavSectionLink
+									locale={locale}
+									href={item.href}
+									isHome={isHome}
+									isCurrent={item.isCurrent}
 									onClick={() => setMenuOpen(false)}
 									className={`editorial-link flex min-h-11 items-center text-base no-underline ${focusRing} ${
 										item.isCurrent
@@ -128,7 +197,7 @@ export function SiteHeader() {
 									}`}
 								>
 									{item.label}
-								</a>
+								</NavSectionLink>
 							</li>
 						))}
 					</ul>
