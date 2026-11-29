@@ -3,16 +3,15 @@ export type ResolvedTheme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "portfolio-theme";
 
-export const LIGHT_THEME_COLOR = "#f4f4f5";
-export const DARK_THEME_COLOR = "#121214";
+export const LIGHT_THEME_COLOR = "#fafafa";
+export const DARK_THEME_COLOR = "#111111";
 
-export const themeCycle: ThemePreference[] = ["light", "dark", "system"];
+export const themeCycle: ThemePreference[] = ["dark", "light"];
 
 export function getNextThemePreference(
 	preference: ThemePreference,
 ): ThemePreference {
-	const index = themeCycle.indexOf(preference);
-	return themeCycle[(index + 1) % themeCycle.length] ?? "system";
+	return preference === "light" ? "dark" : "light";
 }
 
 export function isThemePreference(
@@ -23,11 +22,11 @@ export function isThemePreference(
 
 export function getStoredThemePreference(): ThemePreference {
 	if (typeof window === "undefined") {
-		return "system";
+		return "dark";
 	}
 
 	const stored = localStorage.getItem(THEME_STORAGE_KEY);
-	return isThemePreference(stored) ? stored : "system";
+	return isThemePreference(stored) ? stored : "dark";
 }
 
 export function resolveTheme(preference: ThemePreference): ResolvedTheme {
@@ -66,4 +65,4 @@ export function applyTheme(preference: ThemePreference): ResolvedTheme {
 	return resolved;
 }
 
-export const themeInitScript = `(function(){try{var k=${JSON.stringify(THEME_STORAGE_KEY)};var p=localStorage.getItem(k)||"system";if(p!=="light"&&p!=="dark"&&p!=="system")p="system";var t=p==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;document.documentElement.dataset.theme=t;document.documentElement.dataset.themePreference=p;document.documentElement.style.colorScheme=t;var c=t==="dark"?${JSON.stringify(DARK_THEME_COLOR)}:${JSON.stringify(LIGHT_THEME_COLOR)};var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.setAttribute("name","theme-color");document.head.appendChild(m);}m.setAttribute("content",c);}catch(e){}})();`;
+export const themeInitScript = `(function(){try{var k=${JSON.stringify(THEME_STORAGE_KEY)};var p=localStorage.getItem(k)||"dark";if(p!=="light"&&p!=="dark"&&p!=="system")p="dark";var t=p==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;document.documentElement.dataset.theme=t;document.documentElement.dataset.themePreference=p;document.documentElement.style.colorScheme=t;var c=t==="dark"?${JSON.stringify(DARK_THEME_COLOR)}:${JSON.stringify(LIGHT_THEME_COLOR)};var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.setAttribute("name","theme-color");document.head.appendChild(m);}m.setAttribute("content",c);}catch(e){}})();`;

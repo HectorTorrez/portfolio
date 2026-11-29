@@ -1,18 +1,7 @@
-import type { PointerEvent } from "react";
-
 import { CopyEmailButton } from "./copy-email-button";
 import { focusRing } from "./focus-ring";
 import { useLocaleContent } from "./locale-context";
 import { Reveal } from "./reveal";
-import { SectionHeading } from "./section-heading";
-
-function handleFooterPointerMove(event: PointerEvent<HTMLElement>) {
-	const rect = event.currentTarget.getBoundingClientRect();
-	const x = event.clientX - rect.left;
-	const y = event.clientY - rect.top;
-	event.currentTarget.style.setProperty("--mx", `${x.toFixed(0)}px`);
-	event.currentTarget.style.setProperty("--my", `${y.toFixed(0)}px`);
-}
 
 export function SiteFooter() {
 	const { portfolio, ui } = useLocaleContent();
@@ -33,62 +22,47 @@ export function SiteFooter() {
 	] as const;
 
 	return (
-		<footer
-			id="contact"
-			onPointerMove={handleFooterPointerMove}
-			className="engage-footer contact-spotlight scroll-mt-24 border-border-subtle border-t"
-		>
-			<div aria-hidden="true" className="engage-grid" />
-			<div className="portfolio-column relative py-20 md:py-28">
-				<Reveal>
-					<SectionHeading id="contact-heading">
-						{ui.sections.contact}
-					</SectionHeading>
-					<p className="engage-title mt-6 max-w-2xl text-balance text-text-primary">
-						{ui.contact.title}
-					</p>
-					<p className="mt-4 max-w-lg text-pretty text-base text-text-muted leading-relaxed">
+		<footer id="contact" className="essay-column scroll-mt-20 pt-10 pb-20">
+			<Reveal>
+				<div className="border-border-subtle border-t pt-8">
+					<p className="text-pretty text-sm text-text-muted leading-relaxed">
 						{ui.contact.blurb}
 					</p>
+					<div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+						<div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+							<a
+								href={`mailto:${portfolio.links.email}`}
+								className={`editorial-link inline-flex min-h-11 items-center text-sm text-text-primary underline decoration-border-strong ${focusRing}`}
+							>
+								{portfolio.links.email}
+							</a>
+							<CopyEmailButton email={portfolio.links.email} />
+						</div>
 
-					<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-						<a
-							href={`mailto:${portfolio.links.email}`}
-							className={`pressable group inline-flex min-h-11 max-w-full items-center gap-2 rounded-md bg-text-primary px-5 py-2.5 font-medium text-sm text-surface-base break-all hover:opacity-90 ${focusRing}`}
-						>
-							{portfolio.links.email}
-							<span aria-hidden className="arrow-up-right">
-								↗
-							</span>
-						</a>
-						<CopyEmailButton email={portfolio.links.email} />
-					</div>
-				</Reveal>
-
-				<Reveal delay={110}>
-					<ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-1 border-border-subtle border-t pt-6">
-						{links.map((link) => (
-							<li key={link.href} className="flex items-center">
-								<a
-									href={link.href}
-									target="_blank"
-									rel="noopener noreferrer"
-									className={`editorial-link group inline-flex min-h-11 items-center gap-1.5 text-sm text-text-muted hover:text-text-primary hover:opacity-100 ${focusRing}`}
-								>
-									{link.label}
-									<span
-										aria-hidden
-										className="arrow-up-right text-text-faint group-hover:text-text-primary"
+						<ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
+							{links.map((link) => (
+								<li key={link.href}>
+									<a
+										href={link.href}
+										target="_blank"
+										rel="noopener noreferrer"
+										className={`editorial-link group inline-flex min-h-11 items-center gap-1 text-[13px] text-text-muted hover:text-text-primary hover:opacity-100 ${focusRing}`}
 									>
-										↗
-									</span>
-									<span className="sr-only"> {ui.a11y.opensInNewTab}</span>
-								</a>
-							</li>
-						))}
-					</ul>
-				</Reveal>
-			</div>
+										{link.label}
+										<span
+											aria-hidden
+											className="arrow-up-right text-xs text-text-faint group-hover:text-text-primary"
+										>
+											↗
+										</span>
+										<span className="sr-only"> {ui.a11y.opensInNewTab}</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+			</Reveal>
 		</footer>
 	);
 }

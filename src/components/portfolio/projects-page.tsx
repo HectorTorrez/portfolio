@@ -32,47 +32,31 @@ function ProjectsPageContent() {
 
 			<SiteHeader />
 
-			<main id="main-content" className="overflow-x-hidden">
-				<div className="portfolio-column pb-16 pt-10 md:pb-20 md:pt-14">
-					<Link
-						to="/$locale"
-						params={{ locale }}
-						className={`editorial-link inline-flex min-h-11 items-center text-sm text-text-muted ${focusRing}`}
-					>
-						← {copy.backHome}
-					</Link>
+			<main id="main-content" className="essay-column py-10">
+				<Link
+					to="/$locale"
+					params={{ locale }}
+					className={`editorial-link inline-flex min-h-11 items-center text-sm text-text-muted ${focusRing}`}
+				>
+					← {copy.backHome}
+				</Link>
 
-					<header className="mt-8">
-						<p className="editorial-label">{copy.label}</p>
-						<h1 className="editorial-display mt-3 text-balance text-3xl text-text-primary sm:text-4xl md:text-[2.75rem]">
-							{copy.title}
-						</h1>
-						<p className="mt-4 max-w-prose text-pretty text-base text-text-muted leading-relaxed md:text-[1.05rem]">
-							{copy.blurb}
-						</p>
-					</header>
+				<header className="mt-6">
+					<h1 className="font-medium text-lg text-text-primary">
+						{copy.title}
+					</h1>
+					<p className="mt-1.5 text-sm text-text-muted leading-relaxed">
+						{copy.blurb}
+					</p>
+				</header>
 
-					<ul className="stagger-children mt-12 grid grid-cols-1 gap-6 md:mt-14 md:grid-cols-2">
-						{[portfolio.featuredProject, ...portfolio.projects].map(
-							(project) => {
-								const isFeatured =
-									project.slug === portfolio.featuredProject.slug;
-								return (
-									<li
-										key={project.slug}
-										className={isFeatured ? "md:col-span-2" : "h-full"}
-									>
-										<ProjectArticle
-											project={project}
-											headingLevel="h2"
-											featured={isFeatured}
-										/>
-									</li>
-								);
-							},
-						)}
-					</ul>
-				</div>
+				<ul className="stagger-children mt-8 flex flex-col gap-2">
+					{[portfolio.featuredProject, ...portfolio.projects].map((project) => (
+						<li key={project.slug}>
+							<ProjectArticle project={project} headingLevel="h2" />
+						</li>
+					))}
+				</ul>
 			</main>
 
 			<SiteFooter />

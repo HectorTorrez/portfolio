@@ -9,22 +9,21 @@ export function SkillsSection() {
 		<section
 			id="skills"
 			aria-labelledby="skills-heading"
-			className="scroll-mt-24 portfolio-column section-layout border-border-subtle border-t py-16 md:py-24"
+			className="essay-column scroll-mt-20 py-10"
 		>
 			<Reveal>
 				<SectionHeading id="skills-heading">
 					{ui.sections.skills}
 				</SectionHeading>
 			</Reveal>
-			<ul className="section-body grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
+			<ul className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
 				{portfolio.skillGroups.map((group, index) => (
 					<li key={group.label}>
-						<Reveal
-							delay={index * 75}
-							className="border-border-subtle border-t pt-4"
-						>
-							<h3 className="editorial-label">{group.label}</h3>
-							<p className="mt-2.5 text-pretty text-sm text-text-primary leading-relaxed md:text-[0.95rem]">
+						<Reveal delay={index * 45}>
+							<h3 className="font-mono text-[11px] text-text-faint uppercase tracking-wider">
+								{group.label}
+							</h3>
+							<p className="mt-1 text-pretty text-sm text-text-muted leading-relaxed">
 								{group.items.join(" · ")}
 							</p>
 						</Reveal>

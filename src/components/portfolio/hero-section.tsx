@@ -1,101 +1,61 @@
 import { focusRing } from "./focus-ring";
-import { HeroCanvas } from "./hero-canvas";
 import { useLocaleContent } from "./locale-context";
-import { StackTicker } from "./stack-ticker";
 
 export function HeroSection() {
 	const { portfolio, ui } = useLocaleContent();
 
-	const quickLinks = [
-		{ href: portfolio.links.resume, label: ui.hero.resume },
+	const links = [
 		{ href: portfolio.links.github, label: ui.hero.github },
 		{ href: portfolio.links.linkedIn, label: ui.hero.linkedIn },
+		{ href: portfolio.links.resume, label: ui.hero.resume },
 	] as const;
 
 	return (
-		<div className="lg:flex lg:min-h-[min(calc(100svh-4.5rem),54rem)] lg:flex-col">
-			<section
-				id="top"
-				aria-labelledby="hero-heading"
-				className="relative overflow-hidden lg:flex lg:flex-1 lg:items-center"
-			>
-				<div className="hero-canvas-fade h-[clamp(280px,52vw,420px)] -mb-14 sm:-mb-20 lg:absolute lg:inset-0 lg:mb-0 lg:h-auto">
-					<HeroCanvas />
-				</div>
-
-				<div className="portfolio-column relative pt-4 pb-12 sm:pt-6 lg:pointer-events-none lg:py-16">
-					<div className="stagger-children max-w-2xl lg:pointer-events-auto lg:w-fit">
-						<h1
-							id="hero-heading"
-							className="editorial-display max-w-[680px] text-balance text-4xl text-text-primary sm:text-5xl md:text-[3.5rem] md:leading-[1.04]"
+		<section
+			id="top"
+			aria-labelledby="hero-heading"
+			className="essay-column pt-8 pb-12 sm:pt-10 sm:pb-14"
+		>
+			<div className="stagger-children space-y-4">
+				<h1
+					id="hero-heading"
+					className="text-pretty font-medium text-[15px] text-text-primary leading-relaxed sm:text-base"
+				>
+					{portfolio.heroSubtitle}
+				</h1>
+				<p className="text-pretty text-[15px] text-text-muted leading-[1.7]">
+					{portfolio.heroSupportingText}
+				</p>
+				<ul className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1 text-sm">
+					{links.map((link) => (
+						<li key={link.href}>
+							<a
+								href={link.href}
+								target="_blank"
+								rel="noopener noreferrer"
+								className={`editorial-link group inline-flex min-h-11 items-center gap-1 text-text-muted underline decoration-border-strong hover:text-text-primary hover:opacity-100 ${focusRing}`}
+							>
+								{link.label}
+								<span
+									aria-hidden
+									className="arrow-up-right text-xs text-text-faint group-hover:text-text-primary"
+								>
+									↗
+								</span>
+								<span className="sr-only"> {ui.a11y.opensInNewTab}</span>
+							</a>
+						</li>
+					))}
+					<li>
+						<a
+							href="#contact"
+							className={`editorial-link inline-flex min-h-11 items-center text-text-muted underline decoration-border-strong hover:text-text-primary hover:opacity-100 ${focusRing}`}
 						>
-							{portfolio.heroSubtitle}
-						</h1>
-
-						<p className="mt-6 max-w-[490px] text-pretty text-base text-text-muted leading-relaxed md:text-lg">
-							{portfolio.heroSupportingText}
-						</p>
-
-						<div className="mt-7 flex items-center gap-4">
-							<span
-								aria-hidden
-								className="signature-line h-px w-8 shrink-0 bg-border-strong"
-							/>
-							<div className="flex flex-col">
-								<span className="font-medium text-sm text-text-primary leading-snug">
-									{portfolio.name}
-								</span>
-								<span className="text-text-faint text-xs leading-snug">
-									{portfolio.headline} · {portfolio.location} ·{" "}
-									{ui.hero.workArrangement}
-								</span>
-							</div>
-						</div>
-
-						<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-							<a
-								href="#contact"
-								className={`pressable inline-flex min-h-11 items-center rounded-md bg-text-primary px-5 py-2.5 font-medium text-sm text-surface-base hover:opacity-90 ${focusRing}`}
-							>
-								{ui.hero.emailMe}
-							</a>
-							<a
-								href="#projects"
-								className={`editorial-link group inline-flex min-h-11 items-center gap-2 text-sm text-text-muted hover:text-text-primary hover:opacity-100 ${focusRing}`}
-							>
-								{ui.hero.viewProjects}
-								<span aria-hidden className="arrow-right">
-									→
-								</span>
-							</a>
-						</div>
-
-						<ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
-							{quickLinks.map((link) => (
-								<li key={link.href}>
-									<a
-										href={link.href}
-										target="_blank"
-										rel="noopener noreferrer"
-										className={`editorial-link group inline-flex min-h-11 items-center gap-1.5 text-text-faint hover:text-text-primary hover:opacity-100 ${focusRing}`}
-									>
-										{link.label}
-										<span
-											aria-hidden
-											className="arrow-up-right text-text-faint group-hover:text-text-primary"
-										>
-											↗
-										</span>
-										<span className="sr-only"> {ui.a11y.opensInNewTab}</span>
-									</a>
-								</li>
-							))}
-						</ul>
-					</div>
-				</div>
-			</section>
-
-			<StackTicker />
-		</div>
+							{ui.hero.emailMe}
+						</a>
+					</li>
+				</ul>
+			</div>
+		</section>
 	);
 }
