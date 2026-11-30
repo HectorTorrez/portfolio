@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { focusRing } from "./focus-ring";
 import { useLocaleContent } from "./locale-context";
 
-type SocialId = "x" | "linkedin" | "github" | "resume" | "email";
+type SocialId = "linkedin" | "github" | "resume" | "email";
 
 type SocialLinksBarProps = {
 	onCopySound?: () => void;
@@ -158,23 +158,6 @@ export function SocialLinksBar({ onCopySound }: SocialLinksBarProps) {
 
 				<li>
 					<a
-						href={portfolio.links.x}
-						target="_blank"
-						rel="noopener noreferrer"
-						onPointerEnter={(e) => handlePointerEnter("x", e)}
-						onPointerLeave={scheduleHide}
-						onFocus={(e) => showCardFor("x", e.currentTarget)}
-						onBlur={scheduleHide}
-						className={`social-link inline-flex min-h-11 items-center text-[14px] ${focusRing}`}
-					>
-						<span className="social-link-label">X</span>
-						<ArrowUpRight aria-hidden className="social-link-glyph size-3.5" />
-						<span className="sr-only"> {ui.a11y.opensInNewTab}</span>
-					</a>
-				</li>
-
-				<li>
-					<a
 						href={portfolio.links.resume}
 						target="_blank"
 						rel="noopener noreferrer"
@@ -286,33 +269,27 @@ export function SocialLinksBar({ onCopySound }: SocialLinksBarProps) {
 									{portfolio.name}
 								</p>
 								<p className="mt-0.5 truncate text-[13px] text-text-faint">
-									{previewId === "x"
-										? "@hectortorrez00, x.com"
-										: previewId === "github"
-											? "HectorTorrez, github.com"
-											: previewId === "linkedin"
-												? "hector-torrez, linkedin.com"
-												: "hector-torrez-cv.pdf"}
+									{previewId === "github"
+										? "HectorTorrez, github.com"
+										: previewId === "linkedin"
+											? "hector-torrez, linkedin.com"
+											: "hector-torrez-cv.pdf"}
 								</p>
 							</div>
 						</div>
 
 						<p className="mt-3 text-[13px] text-text-muted">
-							{previewId === "x"
+							{previewId === "github"
 								? isEs
-									? "Software, producto y notas del camino"
-									: "Software, product, and notes along the way"
-								: previewId === "github"
-									? isEs
-										? `${githubStats.repos} repositorios, ${githubStats.followers} seguidores`
-										: `${githubStats.repos} repositories, ${githubStats.followers} followers`
-									: previewId === "linkedin"
-										? currentJob
-											? `${portfolio.headline} · ${currentJob.company}`
-											: portfolio.headline
-										: isEs
-											? "Experiencia, proyectos y formación"
-											: "Experience, projects, and education"}
+									? `${githubStats.repos} repositorios, ${githubStats.followers} seguidores`
+									: `${githubStats.repos} repositories, ${githubStats.followers} followers`
+								: previewId === "linkedin"
+									? currentJob
+										? `${portfolio.headline} · ${currentJob.company}`
+										: portfolio.headline
+									: isEs
+										? "Experiencia, proyectos y formación"
+										: "Experience, projects, and education"}
 						</p>
 					</div>
 				)}

@@ -151,16 +151,6 @@ export function CommandDock({
 				},
 			},
 			{
-				id: "action-x",
-				group: "actions",
-				label: "X (@hectortorrez00)",
-				external: true,
-				keywords: "x twitter hectortorrez00 social",
-				onSelect: () => {
-					window.open(portfolio.links.x, "_blank", "noopener,noreferrer");
-				},
-			},
-			{
 				id: "action-linkedin",
 				group: "actions",
 				label: "LinkedIn",
