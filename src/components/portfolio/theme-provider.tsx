@@ -28,9 +28,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 	);
 	const [resolved, setResolved] = useState<ResolvedTheme>(() =>
 		typeof document !== "undefined" &&
-		document.documentElement.dataset.theme === "light"
-			? "light"
-			: "dark",
+		document.documentElement.dataset.theme === "dark"
+			? "dark"
+			: "light",
 	);
 
 	useEffect(() => {

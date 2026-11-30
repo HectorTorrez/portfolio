@@ -9,6 +9,7 @@ export const portfolioLinks: PortfolioLinks = {
 	email: "torrezhectorb@gmail.com",
 	linkedIn: "https://www.linkedin.com/in/hector-torrez",
 	github: "https://github.com/HectorTorrez",
+	x: "https://x.com/hectortorrez00",
 	resume: "/hector-torrez-cv.pdf",
 };
 

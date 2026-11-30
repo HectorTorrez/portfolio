@@ -46,6 +46,7 @@ export type PortfolioLinks = {
 	email: string;
 	linkedIn: string;
 	github: string;
+	x: string;
 	resume: string;
 };
 
@@ -145,6 +146,44 @@ export type UiStrings = {
 		title: string;
 		blurb: string;
 		backHome: string;
+	};
+	tabs: {
+		ariaLabel: string;
+		projects: string;
+		experience: string;
+		stack: string;
+	};
+	editorial: {
+		moreOnGithub: string;
+		fullExperienceLinkedIn: string;
+		downloadResume: string;
+		educationHeading: string;
+		quote: string;
+		quoteAuthor: string;
+		soundOn: string;
+		soundOff: string;
+	};
+	dock: {
+		search: string;
+		shortcuts: string;
+		searchPlaceholder: string;
+		noResults: string;
+		groupNavigation: string;
+		groupProjects: string;
+		groupActions: string;
+		actionCopyEmail: string;
+		actionToggleTheme: string;
+		actionSwitchLocale: string;
+		actionToggleSound: string;
+		actionDownloadResume: string;
+		shortcutsTitle: string;
+		shortcutSearch: string;
+		shortcutTabs: string;
+		shortcutTheme: string;
+		shortcutLocale: string;
+		shortcutSound: string;
+		shortcutEmail: string;
+		shortcutHelp: string;
 	};
 };
 
