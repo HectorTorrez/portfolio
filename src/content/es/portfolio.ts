@@ -1,5 +1,5 @@
 import {
-	blinkProject,
+	jotletProject,
 	kiloraProject,
 	knowledgeHubProject,
 	portfolioLinks,
@@ -102,7 +102,7 @@ export const portfolio: PortfolioContent = {
 			category: "Automotriz · IA",
 		},
 		{
-			...blinkProject,
+			...jotletProject,
 			description:
 				"Notas siempre a mano, sin interrumpir lo que estás haciendo. Una pequeña ventana flotante para capturar ideas y volver al trabajo.",
 			highlight:

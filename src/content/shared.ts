@@ -68,13 +68,13 @@ export const kiloraProject = {
 	stack: ["React", "TanStack Start", "Go", "PostgreSQL"],
 } as const;
 
-export const blinkProject = {
-	name: "Blink",
-	slug: "blink",
+export const jotletProject = {
+	name: "Jotlet",
+	slug: "jotlet",
 	sources: [
 		{
 			kind: "source",
-			href: "https://github.com/HectorTorrez/nook-notes",
+			href: "https://github.com/HectorTorrez/jotlet",
 		},
 	],
 	stack: ["SwiftUI", "Swift", "macOS"],
