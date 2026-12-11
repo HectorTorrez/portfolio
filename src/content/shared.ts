@@ -23,8 +23,8 @@ export const portfolioSkillGroupsBase = {
 		"TanStack Query",
 	],
 	backend: ["Node.js", "NestJS", "Express.js", "Go"],
-	data: ["SQL", "PostgreSQL", "Supabase"],
-	infrastructure: ["Cloudflare Workers", "AWS", "Docker"],
+	data: ["SQL", "PostgreSQL", "pgvector", "Prisma", "Supabase", "Redis"],
+	infrastructure: ["AWS", "Cloudflare Workers", "Docker", "Azure Pipelines"],
 } as const;
 
 export const portfolioSkills = [
