@@ -54,6 +54,7 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 	const navigate = useNavigate();
 
 	const [activeTab, setActiveTab] = useState<PortfolioTabId>(initialTab);
+	const [hasSwitchedTab, setHasSwitchedTab] = useState(false);
 	const [soundEnabled, setSoundEnabled] = useState(true);
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 	const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
@@ -74,6 +75,7 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 				return;
 			}
 			playSound("tab", soundEnabled);
+			setHasSwitchedTab(true);
 			setActiveTab(nextTab);
 
 			if (typeof window !== "undefined") {
@@ -323,7 +325,7 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 					id="portfolio-tabpanel"
 					role="tabpanel"
 					aria-labelledby={`tab-${activeTab}`}
-					className="tab-panel-enter mt-6"
+					className={hasSwitchedTab ? "tab-panel-enter mt-6" : "mt-6"}
 				>
 					{activeTab === "projects" ? <ProjectsTabPanel /> : null}
 					{activeTab === "experience" ? <ExperienceTabPanel /> : null}

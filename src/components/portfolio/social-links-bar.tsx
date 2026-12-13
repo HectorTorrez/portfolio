@@ -26,12 +26,24 @@ export function SocialLinksBar({ onCopySound }: SocialLinksBarProps) {
 	});
 	const [copied, setCopied] = useState(false);
 	const [avatarFailed, setAvatarFailed] = useState(false);
+	const [hasOpenedPreview, setHasOpenedPreview] = useState(false);
 	const [githubStats, setGithubStats] = useState(DEFAULT_GITHUB_STATS);
 
 	const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const copyResetRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+	const hasFetchedGithubRef = useRef(false);
 
 	useEffect(() => {
+		return () => {
+			if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
+			if (copyResetRef.current) clearTimeout(copyResetRef.current);
+		};
+	}, []);
+
+	useEffect(() => {
+		if (!hasOpenedPreview || hasFetchedGithubRef.current) return;
+		hasFetchedGithubRef.current = true;
+
 		const controller = new AbortController();
 		fetch("https://api.github.com/users/HectorTorrez", {
 			signal: controller.signal,
@@ -51,12 +63,8 @@ export function SocialLinksBar({ onCopySound }: SocialLinksBarProps) {
 			})
 			.catch(() => {});
 
-		return () => {
-			controller.abort();
-			if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
-			if (copyResetRef.current) clearTimeout(copyResetRef.current);
-		};
-	}, []);
+		return () => controller.abort();
+	}, [hasOpenedPreview]);
 
 	const showCardFor = (id: SocialId, target: HTMLElement) => {
 		if (hideTimeoutRef.current) {
@@ -73,6 +81,7 @@ export function SocialLinksBar({ onCopySound }: SocialLinksBarProps) {
 
 		setCoords({ x: left, y: top, placement });
 		setLastId(id);
+		setHasOpenedPreview(true);
 		setActiveId(id);
 	};
 
@@ -213,87 +222,91 @@ export function SocialLinksBar({ onCopySound }: SocialLinksBarProps) {
 				</li>
 			</ul>
 
-			{/* Minimal frosted hover preview card */}
-			<div
-				aria-hidden="true"
-				data-visible={isVisible ? "true" : "false"}
-				className="social-hover-card p-4"
-				style={{
-					transformOrigin: isTop ? "bottom left" : "top left",
-					opacity: isVisible ? 1 : 0,
-					visibility: isVisible ? "visible" : "hidden",
-					transform: isTop
-						? isVisible
-							? `translate3d(${coords.x}px, ${coords.y}px, 0) translateY(-100%) scale(1)`
-							: `translate3d(${coords.x}px, ${coords.y + 4}px, 0) translateY(-100%) scale(0.96)`
-						: isVisible
-							? `translate3d(${coords.x}px, ${coords.y}px, 0) scale(1)`
-							: `translate3d(${coords.x}px, ${coords.y - 4}px, 0) scale(0.96)`,
-				}}
-			>
-				{previewId === "email" ? (
-					<div>
-						<p className="text-[12px] text-text-faint">{ui.contact.email}</p>
-						<p className="mt-1 truncate font-medium text-[15px] tracking-[-0.01em] text-text-primary">
-							{portfolio.links.email}
-						</p>
-						<p className="mt-2 text-[13px] text-text-muted">
-							{copied
-								? ui.copyEmail.copied
-								: isEs
-									? "Clic para copiar"
-									: "Click to copy"}
-						</p>
-					</div>
-				) : (
-					<div>
-						<div className="flex items-center gap-3">
-							<div className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-hover font-medium text-[13px] text-text-primary">
-								{previewId === "resume" ? (
-									<FileText className="size-4 text-text-muted" />
-								) : !avatarFailed ? (
-									<img
-										src={AVATAR_URL}
-										alt=""
-										width={44}
-										height={44}
-										onError={() => setAvatarFailed(true)}
-										className="size-full object-cover"
-									/>
-								) : (
-									<span>HT</span>
-								)}
-							</div>
-							<div className="min-w-0">
-								<p className="truncate font-medium text-[15px] leading-tight tracking-[-0.01em] text-text-primary">
-									{portfolio.name}
-								</p>
-								<p className="mt-0.5 truncate text-[13px] text-text-faint">
-									{previewId === "github"
-										? "HectorTorrez, github.com"
-										: previewId === "linkedin"
-											? "hector-torrez, linkedin.com"
-											: "hector-torrez-cv.pdf"}
-								</p>
-							</div>
-						</div>
-
-						<p className="mt-3 text-[13px] text-text-muted">
-							{previewId === "github"
-								? isEs
-									? `${githubStats.repos} repositorios, ${githubStats.followers} seguidores`
-									: `${githubStats.repos} repositories, ${githubStats.followers} followers`
-								: previewId === "linkedin"
-									? currentJob
-										? `${portfolio.headline} · ${currentJob.company}`
-										: portfolio.headline
+			{/* Minimal frosted hover preview card (mounted lazily on first hover/focus) */}
+			{hasOpenedPreview ? (
+				<div
+					aria-hidden="true"
+					data-visible={isVisible ? "true" : "false"}
+					className="social-hover-card p-4"
+					style={{
+						transformOrigin: isTop ? "bottom left" : "top left",
+						opacity: isVisible ? 1 : 0,
+						visibility: isVisible ? "visible" : "hidden",
+						transform: isTop
+							? isVisible
+								? `translate3d(${coords.x}px, ${coords.y}px, 0) translateY(-100%) scale(1)`
+								: `translate3d(${coords.x}px, ${coords.y + 4}px, 0) translateY(-100%) scale(0.96)`
+							: isVisible
+								? `translate3d(${coords.x}px, ${coords.y}px, 0) scale(1)`
+								: `translate3d(${coords.x}px, ${coords.y - 4}px, 0) scale(0.96)`,
+					}}
+				>
+					{previewId === "email" ? (
+						<div>
+							<p className="text-[12px] text-text-faint">{ui.contact.email}</p>
+							<p className="mt-1 truncate font-medium text-[15px] tracking-[-0.01em] text-text-primary">
+								{portfolio.links.email}
+							</p>
+							<p className="mt-2 text-[13px] text-text-muted">
+								{copied
+									? ui.copyEmail.copied
 									: isEs
-										? "Experiencia, proyectos y formación"
-										: "Experience, projects, and education"}
-						</p>
-					</div>
-				)}
-			</div>
+										? "Clic para copiar"
+										: "Click to copy"}
+							</p>
+						</div>
+					) : (
+						<div>
+							<div className="flex items-center gap-3">
+								<div className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-hover font-medium text-[13px] text-text-primary">
+									{previewId === "resume" ? (
+										<FileText className="size-4 text-text-muted" />
+									) : !avatarFailed ? (
+										<img
+											src={AVATAR_URL}
+											alt=""
+											width={44}
+											height={44}
+											loading="lazy"
+											decoding="async"
+											onError={() => setAvatarFailed(true)}
+											className="size-full object-cover"
+										/>
+									) : (
+										<span>HT</span>
+									)}
+								</div>
+								<div className="min-w-0">
+									<p className="truncate font-medium text-[15px] leading-tight tracking-[-0.01em] text-text-primary">
+										{portfolio.name}
+									</p>
+									<p className="mt-0.5 truncate text-[13px] text-text-faint">
+										{previewId === "github"
+											? "HectorTorrez, github.com"
+											: previewId === "linkedin"
+												? "hector-torrez, linkedin.com"
+												: "hector-torrez-cv.pdf"}
+									</p>
+								</div>
+							</div>
+
+							<p className="mt-3 text-[13px] text-text-muted">
+								{previewId === "github"
+									? isEs
+										? `${githubStats.repos} repositorios, ${githubStats.followers} seguidores`
+										: `${githubStats.repos} repositories, ${githubStats.followers} followers`
+									: previewId === "linkedin"
+										? currentJob
+											? `${portfolio.headline} · ${currentJob.company}`
+											: portfolio.headline
+										: isEs
+											? "Experiencia, proyectos y formación"
+											: "Experience, projects, and education"}
+							</p>
+						</div>
+					)}
+				</div>
+			) : null}
 		</>
 	);
 }
