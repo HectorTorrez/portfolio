@@ -1,26 +1,18 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 
-import { ProjectsPage } from "#/components/portfolio/projects-page";
-import { defaultLocale, isLocale } from "#/content/locales";
-import { buildProjectsHead } from "#/lib/seo";
+import { isLocale } from "#/content/locales";
 
+// Projects live on the home page; keep old links and their ranking pointing there.
 export const Route = createFileRoute("/$locale/projects/")({
 	beforeLoad: ({ params }) => {
 		if (!isLocale(params.locale)) {
-			throw redirect({
-				to: "/$locale/projects",
-				params: { locale: defaultLocale },
-			});
+			throw notFound();
 		}
+		throw redirect({
+			to: "/$locale",
+			params: { locale: params.locale },
+			hash: "projects",
+			statusCode: 301,
+		});
 	},
-	head: ({ params }) => buildProjectsHead(params.locale),
-	component: ProjectsRoute,
 });
-
-function ProjectsRoute() {
-	const { locale } = Route.useParams();
-	if (!isLocale(locale)) {
-		return null;
-	}
-	return <ProjectsPage locale={locale} />;
-}

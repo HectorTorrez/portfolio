@@ -3,9 +3,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { Locale } from "#/content/locales";
 
-import type { PortfolioTabId } from "./editorial-tabs";
 import { focusRing } from "./focus-ring";
 import { useLocaleContent } from "./locale-context";
+import type { SectionId } from "./sections";
 
 type CommandItem = {
 	id: string;
@@ -19,15 +19,13 @@ type CommandItem = {
 
 type CommandDockProps = {
 	locale: Locale;
-	activeTab: PortfolioTabId;
 	soundEnabled: boolean;
 	isSearchOpen: boolean;
 	isShortcutsOpen: boolean;
-	onOpenSearch: () => void;
 	onCloseSearch: () => void;
-	onOpenShortcuts: () => void;
+	onOpenNote: () => void;
 	onCloseShortcuts: () => void;
-	onSelectTab: (tab: PortfolioTabId) => void;
+	onSelectSection: (section: SectionId) => void;
 	onCopyEmail: () => void;
 	onToggleTheme: () => void;
 	onSwitchLocale: () => void;
@@ -35,14 +33,12 @@ type CommandDockProps = {
 };
 
 export function CommandDock({
-	activeTab,
 	isSearchOpen,
 	isShortcutsOpen,
-	onOpenSearch,
 	onCloseSearch,
-	onOpenShortcuts,
+	onOpenNote,
 	onCloseShortcuts,
-	onSelectTab,
+	onSelectSection,
 	onCopyEmail,
 	onToggleTheme,
 	onSwitchLocale,
@@ -59,28 +55,28 @@ export function CommandDock({
 		const allProjects = [portfolio.featuredProject, ...portfolio.projects];
 		return [
 			{
-				id: "tab-projects",
+				id: "section-projects",
 				group: "navigation",
-				label: ui.tabs.projects,
-				hint: activeTab === "projects" ? "●" : "1",
+				label: ui.homeSections.projects,
+				hint: "1",
 				keywords: "projects proyectos work trabajo",
-				onSelect: () => onSelectTab("projects"),
+				onSelect: () => onSelectSection("projects"),
 			},
 			{
-				id: "tab-experience",
+				id: "section-experience",
 				group: "navigation",
-				label: ui.tabs.experience,
-				hint: activeTab === "experience" ? "●" : "2",
+				label: ui.homeSections.experience,
+				hint: "2",
 				keywords: "experience experiencia trabajo educacion formacion cv",
-				onSelect: () => onSelectTab("experience"),
+				onSelect: () => onSelectSection("experience"),
 			},
 			{
-				id: "tab-stack",
+				id: "section-stack",
 				group: "navigation",
-				label: ui.tabs.stack,
-				hint: activeTab === "stack" ? "●" : "3",
+				label: ui.homeSections.stack,
+				hint: "3",
 				keywords: "stack skills habilidades tech react typescript node go",
-				onSelect: () => onSelectTab("stack"),
+				onSelect: () => onSelectSection("stack"),
 			},
 			...allProjects.map((project) => {
 				const href = project.url ?? project.sources?.[0]?.href ?? "";
@@ -98,6 +94,14 @@ export function CommandDock({
 					},
 				};
 			}),
+			{
+				id: "action-note",
+				group: "actions",
+				label: ui.note.open,
+				hint: "N",
+				keywords: "note nota message mensaje contact contacto jotlet",
+				onSelect: onOpenNote,
+			},
 			{
 				id: "action-email",
 				group: "actions",
@@ -166,9 +170,9 @@ export function CommandDock({
 			},
 		];
 	}, [
-		activeTab,
 		onCopyEmail,
-		onSelectTab,
+		onOpenNote,
+		onSelectSection,
 		onSwitchLocale,
 		onToggleSound,
 		onToggleTheme,
@@ -262,36 +266,6 @@ export function CommandDock({
 
 	return (
 		<>
-			{/* Floating bottom frosted pill */}
-			<fieldset className="glass-pill fixed bottom-5 left-1/2 z-30 m-0 flex -translate-x-1/2 items-center rounded-full border-0 p-1">
-				<legend className="sr-only">{ui.dock.search}</legend>
-				<button
-					type="button"
-					onClick={onOpenSearch}
-					className={`pressable inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-full px-4 text-[14px] text-text-muted transition-colors hover:text-text-primary ${focusRing}`}
-				>
-					<Search aria-hidden className="size-4 text-text-muted" />
-					<span className="font-medium text-text-primary">
-						{ui.dock.search}
-					</span>
-					<kbd className="rounded-md border border-border-strong/70 bg-surface-base/90 px-1.5 py-0.5 font-mono text-[12px] font-medium leading-none text-text-muted">
-						⌘K
-					</kbd>
-				</button>
-
-				<span aria-hidden className="h-4 w-px bg-border-strong/70" />
-
-				<button
-					type="button"
-					onClick={onOpenShortcuts}
-					aria-label={ui.dock.shortcuts}
-					title={ui.dock.shortcuts}
-					className={`pressable inline-flex size-10 cursor-pointer items-center justify-center rounded-full font-mono text-[13.5px] font-medium text-text-muted transition-colors hover:text-text-primary ${focusRing}`}
-				>
-					?
-				</button>
-			</fieldset>
-
 			{/* Command Palette Modal */}
 			{isSearchOpen ? (
 				<div
@@ -415,11 +389,12 @@ export function CommandDock({
 						<dl className="space-y-2.5 text-[13.5px]">
 							{[
 								{ label: ui.dock.shortcutSearch, keys: "⌘K" },
-								{ label: ui.dock.shortcutTabs, keys: "1 – 3" },
+								{ label: ui.dock.shortcutSections, keys: "1 – 3" },
 								{ label: ui.dock.shortcutTheme, keys: "T" },
 								{ label: ui.dock.shortcutLocale, keys: "L" },
 								{ label: ui.dock.shortcutSound, keys: "M" },
 								{ label: ui.dock.shortcutEmail, keys: "C" },
+								{ label: ui.note.open, keys: "N" },
 								{ label: ui.dock.shortcutHelp, keys: "?" },
 							].map((row) => (
 								<div

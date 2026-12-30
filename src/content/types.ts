@@ -141,14 +141,12 @@ export type UiStrings = {
 		backend: string;
 		featured: string;
 	};
-	projectsPage: {
-		label: string;
+	notFound: {
 		title: string;
-		blurb: string;
-		backHome: string;
+		body: string;
+		home: string;
 	};
-	tabs: {
-		ariaLabel: string;
+	homeSections: {
 		projects: string;
 		experience: string;
 		stack: string;
@@ -157,14 +155,21 @@ export type UiStrings = {
 		moreOnGithub: string;
 		fullExperienceLinkedIn: string;
 		downloadResume: string;
-		educationHeading: string;
 		availability: string;
 		soundOn: string;
 		soundOff: string;
 	};
+	note: {
+		open: string;
+		title: string;
+		placeholder: string;
+		savedHint: string;
+		send: string;
+		close: string;
+		emailSubject: string;
+	};
 	dock: {
 		search: string;
-		shortcuts: string;
 		searchPlaceholder: string;
 		noResults: string;
 		groupNavigation: string;
@@ -177,7 +182,7 @@ export type UiStrings = {
 		actionDownloadResume: string;
 		shortcutsTitle: string;
 		shortcutSearch: string;
-		shortcutTabs: string;
+		shortcutSections: string;
 		shortcutTheme: string;
 		shortcutLocale: string;
 		shortcutSound: string;

@@ -197,14 +197,14 @@ async function main() {
 	);
 
 	const missingSitemap = [];
-	for (const path of ["/en", "/es", "/en/projects", "/es/projects"]) {
+	for (const path of ["/en", "/es"]) {
 		if (!sitemap.includes(path)) {
 			missingSitemap.push(path);
 		}
 	}
 	results.push(
 		missingSitemap.length === 0
-			? pass("sitemap", "homepages and projects")
+			? pass("sitemap", "homepages")
 			: fail("sitemap", `missing ${missingSitemap.join(", ")}`),
 	);
 

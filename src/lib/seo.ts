@@ -7,6 +7,7 @@ import {
 	locales,
 } from "#/content/locales";
 import { portfolioSiteBase } from "#/content/shared";
+import type { ProjectEntry } from "#/content/types";
 
 type HeadMeta = {
 	title?: string;
@@ -33,64 +34,76 @@ export function absoluteUrl(path: string): string {
 	return new URL(path, portfolioSiteBase.url).href;
 }
 
-function buildPersonJsonLd(locale: Locale) {
+/** Locale-independent ids, so both languages describe the same person and site */
+const PERSON_ID = absoluteUrl("/#person");
+const WEBSITE_ID = absoluteUrl("/#website");
+
+function buildProjectJsonLd(project: ProjectEntry) {
+	const source = project.sources?.[0]?.href;
+	return {
+		"@type": "SoftwareApplication",
+		"@id": absoluteUrl(`/#${project.slug}`),
+		name: project.name,
+		description: project.description,
+		url: project.url ?? source,
+		operatingSystem: project.url ? "Web" : "macOS",
+		...(project.url && source ? { sameAs: [source] } : {}),
+		creator: { "@id": PERSON_ID },
+	};
+}
+
+function buildJsonLd(locale: Locale) {
 	const { portfolio, meta } = getContent(locale);
 	const { name, headline, skills, education, links } = portfolio;
-	const localePathname = localePath(locale);
-	const localeBase = `${portfolioSiteBase.url}${localePathname}`;
+	const pageUrl = absoluteUrl(localePath(locale));
+	const institutions = [...new Set(education.map((e) => e.institution))];
 
 	return {
 		"@context": "https://schema.org",
 		"@graph": [
 			{
 				"@type": "WebSite",
-				"@id": `${localeBase}/#website`,
-				url: absoluteUrl(localePathname),
-				name: meta.title,
-				description: meta.description,
-				inLanguage: locale,
-				publisher: { "@id": `${localeBase}/#person` },
+				"@id": WEBSITE_ID,
+				url: absoluteUrl("/"),
+				name,
+				inLanguage: [...locales],
+				publisher: { "@id": PERSON_ID },
 			},
 			{
 				"@type": "ProfilePage",
-				"@id": `${localeBase}/#profile`,
-				url: absoluteUrl(localePathname),
+				"@id": `${pageUrl}#profile`,
+				url: pageUrl,
 				name: meta.title,
 				description: meta.description,
 				inLanguage: locale,
-				isPartOf: { "@id": `${localeBase}/#website` },
-				mainEntity: { "@id": `${localeBase}/#person` },
+				isPartOf: { "@id": WEBSITE_ID },
+				mainEntity: { "@id": PERSON_ID },
 			},
 			{
 				"@type": "Person",
-				"@id": `${localeBase}/#person`,
+				"@id": PERSON_ID,
 				name,
 				jobTitle: headline,
-				url: absoluteUrl(localePathname),
+				url: absoluteUrl("/"),
 				image: absoluteUrl(portfolioSiteBase.ogImage),
 				email: `mailto:${links.email}`,
-				address: {
-					"@type": "PostalAddress",
-					addressLocality: portfolio.location,
-					addressCountry: "SV",
-				},
+				address: { "@type": "PostalAddress", addressCountry: "SV" },
 				sameAs: [links.linkedIn, links.github],
 				knowsAbout: [...skills],
-				alumniOf: education.map((entry) => ({
+				alumniOf: institutions.map((institution) => ({
 					"@type": "EducationalOrganization",
-					name: entry.institution,
+					name: institution,
 				})),
 				worksFor: {
 					"@type": "Organization",
 					name: portfolio.experience[0]?.company,
 				},
 			},
+			...[portfolio.featuredProject, ...portfolio.projects].map(
+				buildProjectJsonLd,
+			),
 		],
 	};
-}
-
-function projectsPath(locale: Locale): string {
-	return `${localePath(locale)}/projects`;
 }
 
 function buildHreflangLinks(
@@ -165,63 +178,8 @@ export function buildPortfolioHead(locale: string): {
 		scripts: [
 			{
 				type: "application/ld+json",
-				children: JSON.stringify(buildPersonJsonLd(resolvedLocale)),
+				children: JSON.stringify(buildJsonLd(resolvedLocale)),
 			},
 		],
-	};
-}
-
-export function buildProjectsHead(locale: string): {
-	meta: HeadMeta[];
-	links: HeadLink[];
-	scripts: HeadScript[];
-} {
-	const resolvedLocale = isLocale(locale) ? locale : defaultLocale;
-	const { portfolio, site, ui } = getContent(resolvedLocale);
-	const title = `${ui.projectsPage.title} · ${portfolio.name}`;
-	const description = ui.projectsPage.blurb;
-	const canonical = absoluteUrl(projectsPath(resolvedLocale));
-	const image = absoluteUrl(site.ogImage);
-	const alternateLocales = locales.filter((loc) => loc !== resolvedLocale);
-
-	return {
-		meta: [
-			{ title },
-			{ name: "description", content: description },
-			{ name: "author", content: portfolio.name },
-			{ name: "robots", content: "index, follow, max-image-preview:large" },
-			{ property: "og:type", content: "website" },
-			{ property: "og:site_name", content: portfolio.name },
-			{ property: "og:locale", content: site.locale },
-			...alternateLocales.map((loc) => ({
-				property: "og:locale:alternate",
-				content: getContent(loc).site.locale,
-			})),
-			{ property: "og:url", content: canonical },
-			{ property: "og:title", content: title },
-			{ property: "og:description", content: description },
-			{ property: "og:image", content: image },
-			{ property: "og:image:width", content: "1200" },
-			{ property: "og:image:height", content: "630" },
-			{
-				property: "og:image:alt",
-				content: ui.hero.ogImageAlt(portfolio.name),
-			},
-			{ name: "twitter:card", content: "summary_large_image" },
-			{ name: "twitter:title", content: title },
-			{ name: "twitter:description", content: description },
-			{ name: "twitter:image", content: image },
-			{
-				name: "twitter:image:alt",
-				content: ui.hero.ogImageAlt(portfolio.name),
-			},
-		],
-		links: [
-			{ rel: "canonical", href: canonical },
-			...buildHreflangLinks(projectsPath),
-			{ rel: "me", href: portfolio.links.github },
-			{ rel: "me", href: portfolio.links.linkedIn },
-		],
-		scripts: [],
 	};
 }

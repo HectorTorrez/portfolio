@@ -5,7 +5,7 @@ export function PortfolioDevtools() {
 	return (
 		<TanStackDevtools
 			config={{
-				position: "bottom-right",
+				position: "bottom-left",
 			}}
 			plugins={[
 				{

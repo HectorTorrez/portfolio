@@ -5,11 +5,11 @@
   --font-body: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Warm editorial stone palette (Light mode default) */
-  --color-surface-base: #f7f5f1;
-  --color-surface-hover: #edeae4;
-  --color-surface-raised: #fffefc;
-  --color-surface-overlay: #fffefc;
+  /* White background with warm neutral text (light mode default) */
+  --color-surface-base: #ffffff;
+  --color-surface-hover: #f5f4f2;
+  --color-surface-raised: #ffffff;
+  --color-surface-overlay: #ffffff;
   --color-border-subtle: #e7e3dc;
   --color-border-strong: #d5d0c7;
   --color-text-primary: #191816;
@@ -26,7 +26,8 @@
 :root {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --grain-size: 160px;
-  --grain-opacity: 0.065;
+  /* Grain would turn the white background gray; dark theme only */
+  --grain-opacity: 0;
   --glass-bg: rgba(255, 254, 252, 0.86);
   --glass-strong: rgba(255, 254, 252, 0.94);
   --glass-line: rgba(25, 24, 22, 0.14);
@@ -53,7 +54,7 @@ html[data-theme="dark"] {
   --color-border-strong: #37332e;
   --color-text-primary: #f2efe9;
   --color-text-muted: #a6a198;
-  --color-text-faint: #7d7870;
+  --color-text-faint: #8a857c;
   --color-accent: #9eb2c2;
   --color-accent-status: #93b59a;
 
@@ -70,19 +71,6 @@ html[data-theme="dark"] {
     0 30px 64px -16px rgba(0, 0, 0, 0.72);
   --scrim: rgba(8, 8, 7, 0.55);
   color-scheme: dark;
-}
-
-@keyframes tab-panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-    filter: blur(1.5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
 }
 
 @keyframes modal-in {
@@ -122,9 +110,7 @@ html[data-theme="dark"] {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
-  /* Keep the centered column still when the scrollbar appears or disappears */
-  scrollbar-gutter: stable;
+  scroll-padding-top: 2.5rem;
 }
 
 html,
@@ -146,7 +132,7 @@ body {
     color 180ms var(--ease-out);
 }
 
-/* Subtle paper grain across the entire viewport */
+/* Subtle paper grain across the entire viewport (dark theme) */
 body::after {
   content: "";
   position: fixed;
@@ -188,11 +174,6 @@ body::after {
   margin-inline: auto;
   max-width: 40rem;
   padding-inline: 1.5rem;
-}
-
-/* Tab panel smooth directional entrance */
-.tab-panel-enter {
-  animation: tab-panel-in 210ms var(--ease-out) both;
 }
 
 /* Hoverable editorial rows */
@@ -243,9 +224,22 @@ body::after {
   animation: scrim-in 140ms var(--ease-out) both;
 }
 
+/* Floating note */
+.note-send {
+  background: var(--color-text-primary);
+  color: var(--color-surface-base);
+}
+
+.note-send:disabled {
+  background: var(--color-surface-hover);
+  color: var(--color-text-faint);
+  cursor: default;
+}
+
 /* Copy email smooth vertical swap */
 .ce-stack {
   display: inline-grid;
+  justify-items: start;
   overflow: hidden;
   vertical-align: bottom;
 }
@@ -397,10 +391,6 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .tab-panel-enter {
-    animation: scrim-in 120ms ease both;
   }
 
   .glass-modal,

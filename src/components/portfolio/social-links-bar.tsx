@@ -201,8 +201,12 @@ export function SocialLinksBar({ onCopySound }: SocialLinksBarProps) {
 						} ${focusRing}`}
 					>
 						<span className="ce-stack">
-							<span className="ce-idle social-link-label">
-								{ui.contact.email}
+							{/* Glyph sits on the label: the button itself is as wide as "copied" */}
+							<span className="ce-idle relative">
+								<span className="social-link-label block">
+									{ui.contact.email}
+								</span>
+								<Copy aria-hidden className="social-link-glyph size-3" />
 							</span>
 							<span
 								aria-hidden={!copied}
@@ -212,9 +216,6 @@ export function SocialLinksBar({ onCopySound }: SocialLinksBarProps) {
 								<Check className="size-3.5" />
 							</span>
 						</span>
-						{!copied ? (
-							<Copy aria-hidden className="social-link-glyph size-3" />
-						) : null}
 						<span aria-live="polite" className="sr-only">
 							{copied ? ui.copyEmail.copiedAria : ""}
 						</span>

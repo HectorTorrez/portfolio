@@ -6,8 +6,10 @@ import {
 } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 
+import { NotFound } from "#/components/portfolio/not-found";
 import { ThemeProvider } from "#/components/portfolio/theme-provider";
-import { localeFromPathname } from "#/content/locales";
+import { getContent } from "#/content";
+import { defaultLocale, localeFromPathname } from "#/content/locales";
 import { LIGHT_THEME_COLOR, themeInitScript } from "#/lib/theme";
 
 import appCss from "../styles.css?inline";
@@ -18,6 +20,8 @@ const fontFaceCss = `@font-face{font-family:"Schibsted Grotesk";font-style:norma
 // which would re-parse the stylesheet and reload the fonts on every navigation.
 const inlineStylesHtml = { __html: `${fontFaceCss}${appCss}` };
 const themeInitHtml = { __html: themeInitScript };
+
+const { portfolio } = getContent(defaultLocale);
 
 const PortfolioDevtools = import.meta.env.DEV
 	? lazy(() =>
@@ -33,6 +37,8 @@ export const Route = createRootRoute({
 			{
 				charSet: "utf-8",
 			},
+			// Fallback for pages without their own title, such as the 404
+			{ title: portfolio.name },
 			{
 				name: "viewport",
 				content: "width=device-width, initial-scale=1",
@@ -74,6 +80,7 @@ export const Route = createRootRoute({
 			},
 		],
 	}),
+	notFoundComponent: NotFound,
 	shellComponent: RootDocument,
 });
 

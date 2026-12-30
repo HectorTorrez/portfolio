@@ -23,20 +23,18 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-	const [preference, setPreferenceState] = useState<ThemePreference>(() =>
-		getStoredThemePreference(),
-	);
-	const [resolved, setResolved] = useState<ResolvedTheme>(() =>
-		typeof document !== "undefined" &&
-		document.documentElement.dataset.theme === "dark"
-			? "dark"
-			: "light",
-	);
+	// Start from the theme the server renders; reading the stored one here
+	// would make hydration fail for returning dark-theme visitors.
+	const [preference, setPreferenceState] = useState<ThemePreference>("light");
+	const [resolved, setResolved] = useState<ResolvedTheme>("light");
 
+	// themeInitScript already painted the stored theme, so only sync state to it
 	useEffect(() => {
-		setResolved(applyTheme(preference));
-		localStorage.setItem(THEME_STORAGE_KEY, preference);
-	}, [preference]);
+		setPreferenceState(getStoredThemePreference());
+		setResolved(
+			document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+		);
+	}, []);
 
 	useEffect(() => {
 		if (preference !== "system") {
@@ -55,6 +53,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
 	const setPreference = (next: ThemePreference) => {
 		setPreferenceState(next);
+		setResolved(applyTheme(next));
+		localStorage.setItem(THEME_STORAGE_KEY, next);
 	};
 
 	return (

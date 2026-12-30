@@ -18,7 +18,7 @@ export const portfolioMeta: PortfolioMeta = {
 	title:
 		"Hector Torrez | Ingeniero de software full-stack · React y TypeScript",
 	description:
-		"Hector Torrez es ingeniero de software full-stack en El Salvador. React, TypeScript y Node.js en producto para ERP, logística, e-commerce y SaaS. Abierto a roles remotos en horarios de EE. UU.",
+		"Ingeniero de software full-stack en El Salvador. Construyo productos con React, TypeScript y Node.js. Abierto a roles remotos en horarios de EE. UU.",
 	keywords:
 		"Hector Torrez, ingeniero de software, full-stack, React, TypeScript, TanStack Query, NestJS, Node.js, Docker, AWS, Cloudflare Workers, El Salvador, portafolio",
 };

@@ -17,7 +17,7 @@ export const portfolioSite: PortfolioSite = {
 export const portfolioMeta: PortfolioMeta = {
 	title: "Hector Torrez | Full-Stack Software Engineer · React & TypeScript",
 	description:
-		"Hector Torrez is a full-stack software engineer in El Salvador. React, TypeScript, and Node.js product work across ERP, logistics, e-commerce, and SaaS. Open to remote roles in US time zones.",
+		"Full-stack software engineer in El Salvador. I build products with React, TypeScript, and Node.js. Open to remote roles in US time zones.",
 	keywords:
 		"Hector Torrez, software engineer, full-stack, React, TypeScript, TanStack Query, NestJS, Node.js, Docker, AWS, Cloudflare Workers, El Salvador, portfolio",
 };
