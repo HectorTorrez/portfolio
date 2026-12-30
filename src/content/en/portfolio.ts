@@ -17,7 +17,7 @@ export const portfolioSite: PortfolioSite = {
 export const portfolioMeta: PortfolioMeta = {
 	title: "Hector Torrez | Full-Stack Software Engineer · React & TypeScript",
 	description:
-		"Hector Torrez is a full-stack software engineer in El Salvador. React, TypeScript, and Node.js product work across ERP, logistics, e-commerce, and SaaS. Open to remote roles in US time zones.",
+		"Full-stack software engineer in El Salvador. I build products with React, TypeScript, and Node.js. Open to remote roles in US time zones.",
 	keywords:
 		"Hector Torrez, software engineer, full-stack, React, TypeScript, TanStack Query, NestJS, Node.js, Docker, AWS, Cloudflare Workers, El Salvador, portfolio",
 };
@@ -26,7 +26,7 @@ export const portfolio: PortfolioContent = {
 	name: "Hector Torrez",
 	headline: "Full-stack software engineer",
 	heroSubtitle:
-		"I build digital products and tools end to end, caring for the details that make them feel good to use.",
+		"I build software products end to end, from idea to production.",
 	heroSupportingText:
 		"Full-stack with TypeScript, React, and Node.js across ERP, logistics, and SaaS — plus AI, Go, and macOS in side projects.",
 	location: "El Salvador",
@@ -85,7 +85,7 @@ export const portfolio: PortfolioContent = {
 		description:
 			"A place for teams to ask questions about their documents and find clear answers, with references to the original information.",
 		highlight:
-			"Semantic search with pgvector, inline source citations, and async document processing with Redis.",
+			"Semantic search with pgvector, inline source citations, and async document processing with a PostgreSQL-backed job queue.",
 		category: "Knowledge · AI",
 	},
 	projects: [

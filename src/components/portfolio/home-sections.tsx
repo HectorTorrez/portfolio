@@ -1,9 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
+import type { ReactNode } from "react";
 
 import type { ProjectEntry } from "#/content/types";
 
 import { focusRing } from "./focus-ring";
 import { useLocaleContent } from "./locale-context";
+import type { SectionId } from "./sections";
 
 function displayHost(url: string): string {
 	try {
@@ -83,13 +85,39 @@ function ProjectRow({ project }: { project: ProjectEntry }) {
 	);
 }
 
-export function ProjectsTabPanel() {
+function Section({
+	id,
+	title,
+	children,
+}: {
+	id: SectionId;
+	title: string;
+	children: ReactNode;
+}) {
+	return (
+		<section
+			id={id}
+			tabIndex={-1}
+			aria-labelledby={`${id}-heading`}
+			className="mt-16 outline-none sm:mt-20"
+		>
+			<h2
+				id={`${id}-heading`}
+				className="mb-6 font-semibold text-[22px] leading-[1.2] tracking-[-0.02em] text-text-primary"
+			>
+				{title}
+			</h2>
+			{children}
+		</section>
+	);
+}
+
+export function ProjectsSection() {
 	const { portfolio, ui } = useLocaleContent();
 	const allProjects = [portfolio.featuredProject, ...portfolio.projects];
 
 	return (
-		<div>
-			<h1 className="sr-only">{ui.tabs.projects}</h1>
+		<Section id="projects" title={ui.homeSections.projects}>
 			<ul className="space-y-3">
 				{allProjects.map((project) => (
 					<ProjectRow key={project.slug} project={project} />
@@ -108,17 +136,15 @@ export function ProjectsTabPanel() {
 					<span className="sr-only"> {ui.a11y.opensInNewTab}</span>
 				</a>
 			</div>
-		</div>
+		</Section>
 	);
 }
 
-export function ExperienceTabPanel() {
+export function ExperienceSection() {
 	const { portfolio, ui } = useLocaleContent();
 
 	return (
-		<div>
-			<h1 className="sr-only">{ui.tabs.experience}</h1>
-
+		<Section id="experience" title={ui.homeSections.experience}>
 			<ol className="space-y-6">
 				{portfolio.experience.map((job) => (
 					<li key={`${job.company}-${job.startDateTime}`}>
@@ -179,12 +205,12 @@ export function ExperienceTabPanel() {
 			</div>
 
 			<section className="mt-10" aria-labelledby="education-heading">
-				<h2
+				<h3
 					id="education-heading"
 					className="mb-3 font-medium text-[15px] tracking-[-0.01em] text-text-primary"
 				>
-					{ui.editorial.educationHeading}
-				</h2>
+					{ui.sections.education}
+				</h3>
 				<ul className="space-y-2.5">
 					{portfolio.education.map((entry) => (
 						<li
@@ -206,17 +232,15 @@ export function ExperienceTabPanel() {
 					))}
 				</ul>
 			</section>
-		</div>
+		</Section>
 	);
 }
 
-export function StackTabPanel() {
+export function StackSection() {
 	const { portfolio, ui } = useLocaleContent();
 
 	return (
-		<div>
-			<h1 className="sr-only">{ui.tabs.stack}</h1>
-
+		<Section id="stack" title={ui.homeSections.stack}>
 			<p className="mb-6 max-w-[56ch] text-[14px] leading-[1.58] text-text-muted">
 				{portfolio.heroSupportingText}
 			</p>
@@ -236,6 +260,6 @@ export function StackTabPanel() {
 					</div>
 				))}
 			</dl>
-		</div>
+		</Section>
 	);
 }

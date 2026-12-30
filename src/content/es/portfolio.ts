@@ -18,7 +18,7 @@ export const portfolioMeta: PortfolioMeta = {
 	title:
 		"Hector Torrez | Ingeniero de software full-stack · React y TypeScript",
 	description:
-		"Hector Torrez es ingeniero de software full-stack en El Salvador. React, TypeScript y Node.js en producto para ERP, logística, e-commerce y SaaS. Abierto a roles remotos en horarios de EE. UU.",
+		"Ingeniero de software full-stack en El Salvador. Construyo productos con React, TypeScript y Node.js. Abierto a roles remotos en horarios de EE. UU.",
 	keywords:
 		"Hector Torrez, ingeniero de software, full-stack, React, TypeScript, TanStack Query, NestJS, Node.js, Docker, AWS, Cloudflare Workers, El Salvador, portafolio",
 };
@@ -27,7 +27,7 @@ export const portfolio: PortfolioContent = {
 	name: "Hector Torrez",
 	headline: "Ingeniero de software full-stack",
 	heroSubtitle:
-		"Construyo productos y herramientas digitales de principio a fin, cuidando los detalles que hacen que usarlos se sienta bien.",
+		"Construyo productos de software de principio a fin, desde la idea hasta producción.",
 	heroSupportingText:
 		"Full-stack con TypeScript, React y Node.js en ERP, logística y SaaS — y explorando IA aplicada, Go y macOS en proyectos propios.",
 	location: "El Salvador",
@@ -89,7 +89,7 @@ export const portfolio: PortfolioContent = {
 		description:
 			"Un espacio donde los equipos pueden consultar sus documentos y encontrar respuestas claras, con referencias a la información original.",
 		highlight:
-			"Búsqueda semántica con pgvector, citas directas a fragmentos fuente y procesamiento asíncrono con Redis.",
+			"Búsqueda semántica con pgvector, citas directas a fragmentos fuente y procesamiento asíncrono con una cola de trabajos en PostgreSQL.",
 		category: "Conocimiento · IA",
 	},
 	projects: [

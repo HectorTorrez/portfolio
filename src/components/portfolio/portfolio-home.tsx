@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { Moon, Sun, Volume2, VolumeX } from "lucide-react";
+import { Monitor, Moon, Sun, Volume2, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
 import { type Locale, locales } from "#/content/locales";
@@ -11,90 +11,75 @@ import {
 import { getNextThemePreference } from "#/lib/theme";
 
 import { CommandDock } from "./command-dock";
-import { EditorialTabs, type PortfolioTabId } from "./editorial-tabs";
+import { FloatingNote } from "./floating-note";
 import { focusRing } from "./focus-ring";
-import { LocaleProvider, useLocaleContent } from "./locale-context";
-import { SocialLinksBar } from "./social-links-bar";
 import {
-	ExperienceTabPanel,
-	ProjectsTabPanel,
-	StackTabPanel,
-} from "./tab-panels";
+	ExperienceSection,
+	ProjectsSection,
+	StackSection,
+} from "./home-sections";
+import { LocaleProvider, useLocaleContent } from "./locale-context";
+import { isSectionId, type SectionId, sectionIds } from "./sections";
+import { SocialLinksBar } from "./social-links-bar";
 import { useTheme } from "./theme-provider";
 
-const VALID_TABS: readonly PortfolioTabId[] = [
-	"projects",
-	"experience",
-	"stack",
-];
+const themeIcons = { light: Sun, dark: Moon, system: Monitor } as const;
 
-function isPortfolioTab(value: string | null): value is PortfolioTabId {
-	return value !== null && (VALID_TABS as readonly string[]).includes(value);
+function scrollToSection(id: SectionId, behavior: ScrollBehavior = "auto") {
+	const section = document.getElementById(id);
+	section?.scrollIntoView({ behavior });
+	section?.focus({ preventScroll: true });
 }
 
 type PortfolioHomeProps = {
 	locale: Locale;
-	initialTab?: PortfolioTabId;
 };
 
-export function PortfolioHome({
-	locale,
-	initialTab = "projects",
-}: PortfolioHomeProps) {
+export function PortfolioHome({ locale }: PortfolioHomeProps) {
 	return (
 		<LocaleProvider locale={locale}>
-			<PortfolioHomeContent initialTab={initialTab} />
+			<PortfolioHomeContent />
 		</LocaleProvider>
 	);
 }
 
-function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
+function PortfolioHomeContent() {
 	const { locale, portfolio, ui } = useLocaleContent();
-	const { resolved, setPreference } = useTheme();
+	const { preference, setPreference } = useTheme();
 	const navigate = useNavigate();
 
-	const [activeTab, setActiveTab] = useState<PortfolioTabId>(initialTab);
-	const [hasSwitchedTab, setHasSwitchedTab] = useState(false);
 	const [soundEnabled, setSoundEnabled] = useState(true);
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 	const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
+	const [isNoteOpen, setIsNoteOpen] = useState(false);
 
-	// Hydrate stored sound preference & URL tab query param on client
 	useEffect(() => {
 		setSoundEnabled(getStoredSoundEnabled());
-		const params = new URLSearchParams(window.location.search);
-		const urlTab = params.get("tab");
-		if (isPortfolioTab(urlTab)) {
-			setActiveTab(urlTab);
+	}, []);
+
+	// ?tab= keeps links from the old tabbed layout working
+	useEffect(() => {
+		if (window.location.hash) {
+			return;
+		}
+		const legacyTab = new URLSearchParams(window.location.search).get("tab");
+		if (isSectionId(legacyTab)) {
+			scrollToSection(legacyTab, "instant");
 		}
 	}, []);
 
-	const handleSelectTab = useCallback(
-		(nextTab: PortfolioTabId) => {
-			if (nextTab === activeTab) {
-				return;
-			}
+	const handleSelectSection = useCallback(
+		(section: SectionId) => {
 			playSound("tab", soundEnabled);
-			setHasSwitchedTab(true);
-			setActiveTab(nextTab);
-
-			if (typeof window !== "undefined") {
-				const url = new URL(window.location.href);
-				if (nextTab === "projects") {
-					url.searchParams.delete("tab");
-				} else {
-					url.searchParams.set("tab", nextTab);
-				}
-				window.history.replaceState(null, "", url.toString());
-			}
+			scrollToSection(section);
 		},
-		[activeTab, soundEnabled],
+		[soundEnabled],
 	);
 
 	const handleToggleTheme = useCallback(() => {
 		playSound("tap", soundEnabled);
-		setPreference(getNextThemePreference(resolved));
-	}, [resolved, setPreference, soundEnabled]);
+		setPreference(getNextThemePreference(preference));
+	}, [preference, setPreference, soundEnabled]);
 
 	const handleToggleSound = useCallback(() => {
 		setSoundEnabled((prev) => {
@@ -118,10 +103,10 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 			navigate({
 				to: "/$locale",
 				params: { locale: nextLocale },
-				search: activeTab === "projects" ? undefined : { tab: activeTab },
+				resetScroll: false,
 			});
 		},
-		[activeTab, locale, navigate, soundEnabled],
+		[locale, navigate, soundEnabled],
 	);
 
 	const handleCopyEmailShortcut = useCallback(() => {
@@ -135,7 +120,12 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 			});
 	}, [portfolio.links.email, soundEnabled]);
 
-	// Global keyboard shortcuts (Cmd+K, 1-3, T, L, M, C, ?, Esc)
+	const handleOpenNote = useCallback(() => {
+		playSound("open", soundEnabled);
+		setIsNoteOpen(true);
+	}, [soundEnabled]);
+
+	// Global keyboard shortcuts (Cmd+K, 1-3, T, L, M, C, N, ?, Esc)
 	useEffect(() => {
 		const onKeyDown = (event: KeyboardEvent) => {
 			const target = event.target as HTMLElement | null;
@@ -161,6 +151,8 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 					setIsSearchOpen(false);
 				} else if (isShortcutsOpen) {
 					setIsShortcutsOpen(false);
+				} else if (isNoteOpen) {
+					setIsNoteOpen(false);
 				}
 				return;
 			}
@@ -181,12 +173,9 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 				return;
 			}
 
-			if (event.key === "1") {
-				handleSelectTab("projects");
-			} else if (event.key === "2") {
-				handleSelectTab("experience");
-			} else if (event.key === "3") {
-				handleSelectTab("stack");
+			const section = sectionIds[Number(event.key) - 1];
+			if (section) {
+				handleSelectSection(section);
 			} else if (event.key.toLowerCase() === "t") {
 				handleToggleTheme();
 			} else if (event.key.toLowerCase() === "l") {
@@ -195,6 +184,11 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 				handleToggleSound();
 			} else if (event.key.toLowerCase() === "c") {
 				handleCopyEmailShortcut();
+			} else if (event.key.toLowerCase() === "n") {
+				// Otherwise the "n" lands in the note that is about to take focus
+				event.preventDefault();
+				setIsShortcutsOpen(false);
+				handleOpenNote();
 			}
 		};
 
@@ -202,26 +196,20 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 		return () => window.removeEventListener("keydown", onKeyDown);
 	}, [
 		handleCopyEmailShortcut,
-		handleSelectTab,
+		handleOpenNote,
+		handleSelectSection,
 		handleSwitchLocale,
 		handleToggleSound,
 		handleToggleTheme,
+		isNoteOpen,
 		isSearchOpen,
 		isShortcutsOpen,
 		soundEnabled,
 	]);
 
-	// Split name into first name (bold display) and last name (subtle secondary)
-	const [firstName, ...restNames] = portfolio.name.split(" ");
-	const lastName = restNames.join(" ");
-
-	const tabs = [
-		{ id: "projects" as const, label: ui.tabs.projects },
-		{ id: "experience" as const, label: ui.tabs.experience },
-		{ id: "stack" as const, label: ui.tabs.stack },
-	];
-
-	const ThemeIcon = resolved === "dark" ? Sun : Moon;
+	const ThemeIcon = themeIcons[preference];
+	const themeLabel = ui.theme[preference];
+	const nextThemeLabel = ui.theme[getNextThemePreference(preference)];
 	const SoundIcon = soundEnabled ? Volume2 : VolumeX;
 
 	return (
@@ -231,7 +219,7 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 			</a>
 
 			{/* Minimal top-right controls: sound, theme, es / en */}
-			<header className="fixed top-2 right-3 z-20 flex items-center gap-0.5 sm:top-3 sm:right-4">
+			<header className="absolute top-2 right-3 z-20 flex items-center gap-0.5 sm:top-3 sm:right-4">
 				<button
 					type="button"
 					aria-pressed={soundEnabled}
@@ -248,18 +236,12 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 				<button
 					type="button"
 					onClick={handleToggleTheme}
-					aria-label={ui.theme.switchLabel(
-						resolved === "dark" ? ui.theme.dark : ui.theme.light,
-						resolved === "dark" ? ui.theme.light : ui.theme.dark,
-					)}
-					title={ui.theme.switchTitle(
-						resolved === "dark" ? ui.theme.dark : ui.theme.light,
-						resolved === "dark" ? ui.theme.light : ui.theme.dark,
-					)}
+					aria-label={ui.theme.switchLabel(themeLabel, nextThemeLabel)}
+					title={ui.theme.switchTitle(themeLabel, nextThemeLabel)}
 					className={`pressable inline-flex size-11 cursor-pointer items-center justify-center rounded-lg text-text-faint transition-colors hover:text-text-primary ${focusRing}`}
 				>
 					<ThemeIcon
-						key={resolved}
+						key={preference}
 						aria-hidden
 						className="icon-swap-in size-[16px]"
 					/>
@@ -287,85 +269,41 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 				</nav>
 			</header>
 
-			{/* Single centered editorial column (640px) */}
 			<main id="main-content" className="essay-column pt-24 pb-32 sm:pt-28">
-				{/* Identity */}
-				<div>
-					<p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-						<span className="font-medium text-[36px] leading-[1.08] tracking-[-0.03em] text-text-primary sm:text-[40px]">
-							{firstName}
-						</span>
-						{lastName ? (
-							<span className="font-normal text-[18px] leading-[1.2] tracking-[-0.01em] text-text-faint sm:text-[20px]">
-								{lastName}
-							</span>
-						) : null}
-					</p>
-
-					<p className="mt-3 font-medium text-[15px] leading-[1.4] tracking-[-0.01em] text-text-primary">
-						{portfolio.headline.toLowerCase()}
-					</p>
-
-					<p className="mt-1 max-w-[54ch] text-[15px] leading-[1.52] text-text-muted">
-						{portfolio.heroSubtitle}
-					</p>
-				</div>
-
-				{/* Animated inline tabs */}
-				<EditorialTabs
-					tabs={tabs}
-					activeTab={activeTab}
-					ariaLabel={ui.tabs.ariaLabel}
-					onSelect={handleSelectTab}
-				/>
-
-				{/* Active Tab Panel */}
-				<div
-					key={activeTab}
-					id="portfolio-tabpanel"
-					role="tabpanel"
-					aria-labelledby={`tab-${activeTab}`}
-					className={hasSwitchedTab ? "tab-panel-enter mt-6" : "mt-6"}
-				>
-					{activeTab === "projects" ? <ProjectsTabPanel /> : null}
-					{activeTab === "experience" ? <ExperienceTabPanel /> : null}
-					{activeTab === "stack" ? <StackTabPanel /> : null}
-				</div>
-
-				{/* Minimal Editorial Footer */}
-				<footer className="mt-14">
+				<h1 className="font-semibold text-[40px] leading-[1.05] tracking-[-0.035em] text-text-primary sm:text-[52px]">
+					{portfolio.name}
+				</h1>
+				<p className="mt-5 max-w-[42ch] text-pretty text-[18px] leading-[1.45] tracking-[-0.01em] text-text-primary sm:text-[20px]">
+					{portfolio.heroSubtitle}
+				</p>
+				<p className="mt-4 flex flex-wrap gap-x-4 gap-y-0.5 text-[14px] leading-[1.5] text-text-muted">
+					<span>{portfolio.headline}</span>
+					<span>{ui.editorial.availability}</span>
+				</p>
+				<div className="mt-4">
 					<SocialLinksBar onCopySound={() => playSound("copy", soundEnabled)} />
+				</div>
 
-					<figure className="mt-7 border-l border-border-strong pl-3.5">
-						<blockquote className="text-[13.5px] leading-[1.55] text-text-faint">
-							“{ui.editorial.quote}”
-						</blockquote>
-						<figcaption className="mt-1.5 text-[12.5px] text-text-faint">
-							– {ui.editorial.quoteAuthor}
-						</figcaption>
-					</figure>
-				</footer>
+				<ProjectsSection />
+				<ExperienceSection />
+				<StackSection />
 			</main>
+
+			<FloatingNote
+				isOpen={isNoteOpen}
+				onOpen={handleOpenNote}
+				onClose={() => setIsNoteOpen(false)}
+			/>
 
 			<CommandDock
 				locale={locale}
-				activeTab={activeTab}
 				soundEnabled={soundEnabled}
 				isSearchOpen={isSearchOpen}
 				isShortcutsOpen={isShortcutsOpen}
-				onOpenSearch={() => {
-					playSound("open", soundEnabled);
-					setIsShortcutsOpen(false);
-					setIsSearchOpen(true);
-				}}
 				onCloseSearch={() => setIsSearchOpen(false)}
-				onOpenShortcuts={() => {
-					playSound("open", soundEnabled);
-					setIsSearchOpen(false);
-					setIsShortcutsOpen(true);
-				}}
+				onOpenNote={handleOpenNote}
 				onCloseShortcuts={() => setIsShortcutsOpen(false)}
-				onSelectTab={handleSelectTab}
+				onSelectSection={handleSelectSection}
 				onCopyEmail={handleCopyEmailShortcut}
 				onToggleTheme={handleToggleTheme}
 				onSwitchLocale={() => handleSwitchLocale()}

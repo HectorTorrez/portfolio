@@ -3,15 +3,15 @@ export type ResolvedTheme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "portfolio-theme";
 
-export const LIGHT_THEME_COLOR = "#f7f5f1";
+export const LIGHT_THEME_COLOR = "#ffffff";
 export const DARK_THEME_COLOR = "#141312";
 
-export const themeCycle: ThemePreference[] = ["light", "dark"];
+export const themeCycle: ThemePreference[] = ["light", "dark", "system"];
 
 export function getNextThemePreference(
 	preference: ThemePreference,
 ): ThemePreference {
-	return preference === "light" ? "dark" : "light";
+	return themeCycle[(themeCycle.indexOf(preference) + 1) % themeCycle.length];
 }
 
 export function isThemePreference(
