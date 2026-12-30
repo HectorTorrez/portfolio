@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { Moon, Sun, Volume2, VolumeX } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { type Locale, locales } from "#/content/locales";
 import {
@@ -54,6 +54,7 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 	const navigate = useNavigate();
 
 	const [activeTab, setActiveTab] = useState<PortfolioTabId>(initialTab);
+	const mainRef = useRef<HTMLElement>(null);
 	const [hasSwitchedTab, setHasSwitchedTab] = useState(false);
 	const [soundEnabled, setSoundEnabled] = useState(true);
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -75,20 +76,22 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 				return;
 			}
 			playSound("tab", soundEnabled);
+			// Keep enough height for the current scroll position, so a shorter tab
+			// doesn't make the browser clamp the scroll and move the header.
+			if (mainRef.current) {
+				mainRef.current.style.minHeight = `${window.scrollY + window.innerHeight}px`;
+			}
 			setHasSwitchedTab(true);
 			setActiveTab(nextTab);
 
-			if (typeof window !== "undefined") {
-				const url = new URL(window.location.href);
-				if (nextTab === "projects") {
-					url.searchParams.delete("tab");
-				} else {
-					url.searchParams.set("tab", nextTab);
-				}
-				window.history.replaceState(null, "", url.toString());
-			}
+			navigate({
+				to: ".",
+				search: nextTab === "projects" ? {} : { tab: nextTab },
+				replace: true,
+				resetScroll: false,
+			});
 		},
-		[activeTab, soundEnabled],
+		[activeTab, navigate, soundEnabled],
 	);
 
 	const handleToggleTheme = useCallback(() => {
@@ -211,10 +214,6 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 		soundEnabled,
 	]);
 
-	// Split name into first name (bold display) and last name (subtle secondary)
-	const [firstName, ...restNames] = portfolio.name.split(" ");
-	const lastName = restNames.join(" ");
-
 	const tabs = [
 		{ id: "projects" as const, label: ui.tabs.projects },
 		{ id: "experience" as const, label: ui.tabs.experience },
@@ -288,26 +287,24 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 			</header>
 
 			{/* Single centered editorial column (640px) */}
-			<main id="main-content" className="essay-column pt-24 pb-32 sm:pt-28">
+			<main
+				ref={mainRef}
+				id="main-content"
+				className="essay-column pt-24 pb-32 sm:pt-28"
+			>
 				{/* Identity */}
 				<div>
-					<p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-						<span className="font-medium text-[36px] leading-[1.08] tracking-[-0.03em] text-text-primary sm:text-[40px]">
-							{firstName}
-						</span>
-						{lastName ? (
-							<span className="font-normal text-[18px] leading-[1.2] tracking-[-0.01em] text-text-faint sm:text-[20px]">
-								{lastName}
-							</span>
-						) : null}
+					<p className="font-semibold text-[40px] leading-[1.05] tracking-[-0.035em] text-text-primary sm:text-[52px]">
+						{portfolio.name}
 					</p>
 
-					<p className="mt-3 font-medium text-[15px] leading-[1.4] tracking-[-0.01em] text-text-primary">
-						{portfolio.headline.toLowerCase()}
-					</p>
-
-					<p className="mt-1 max-w-[54ch] text-[15px] leading-[1.52] text-text-muted">
+					<p className="mt-5 max-w-[42ch] text-pretty text-[18px] leading-[1.45] tracking-[-0.01em] text-text-primary sm:text-[20px]">
 						{portfolio.heroSubtitle}
+					</p>
+
+					<p className="mt-4 flex flex-wrap gap-x-4 gap-y-0.5 text-[14px] leading-[1.5] text-text-muted">
+						<span>{portfolio.headline}</span>
+						<span>{ui.editorial.availability}</span>
 					</p>
 				</div>
 
@@ -335,15 +332,6 @@ function PortfolioHomeContent({ initialTab }: { initialTab: PortfolioTabId }) {
 				{/* Minimal Editorial Footer */}
 				<footer className="mt-14">
 					<SocialLinksBar onCopySound={() => playSound("copy", soundEnabled)} />
-
-					<figure className="mt-7 border-l border-border-strong pl-3.5">
-						<blockquote className="text-[13.5px] leading-[1.55] text-text-faint">
-							“{ui.editorial.quote}”
-						</blockquote>
-						<figcaption className="mt-1.5 text-[12.5px] text-text-faint">
-							– {ui.editorial.quoteAuthor}
-						</figcaption>
-					</figure>
 				</footer>
 			</main>
 

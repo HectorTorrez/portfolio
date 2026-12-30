@@ -21,7 +21,7 @@ type HeadLink = {
 	href: string;
 	type?: string;
 	sizes?: string;
-	hreflang?: string;
+	hrefLang?: string;
 };
 
 type HeadScript = {
@@ -99,12 +99,12 @@ function buildHreflangLinks(
 	return [
 		...locales.map((locale) => ({
 			rel: "alternate",
-			hreflang: locale,
+			hrefLang: locale,
 			href: absoluteUrl(pathBuilder(locale)),
 		})),
 		{
 			rel: "alternate",
-			hreflang: "x-default",
+			hrefLang: "x-default",
 			href: absoluteUrl(pathBuilder(defaultLocale)),
 		},
 	];

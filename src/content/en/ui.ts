@@ -81,9 +81,7 @@ export const ui: UiStrings = {
 		fullExperienceLinkedIn: "See full experience on LinkedIn",
 		downloadResume: "Download CV (PDF)",
 		educationHeading: "education",
-		quote:
-			"The details nobody notices individually are what make a product feel right.",
-		quoteAuthor: "El Salvador · remote (CST)",
+		availability: "El Salvador · remote (CST)",
 		soundOn: "Mute sounds",
 		soundOff: "Enable sounds",
 	},

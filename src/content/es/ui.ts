@@ -81,9 +81,7 @@ export const ui: UiStrings = {
 		fullExperienceLinkedIn: "Ver experiencia completa en LinkedIn",
 		downloadResume: "Descargar CV (PDF)",
 		educationHeading: "formación",
-		quote:
-			"Los detalles que nadie nota por separado son los que hacen que un producto se sienta bien.",
-		quoteAuthor: "El Salvador · remoto (CST)",
+		availability: "El Salvador · remoto (CST)",
 		soundOn: "Silenciar sonidos",
 		soundOff: "Activar sonidos",
 	},

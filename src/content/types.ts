@@ -158,8 +158,7 @@ export type UiStrings = {
 		fullExperienceLinkedIn: string;
 		downloadResume: string;
 		educationHeading: string;
-		quote: string;
-		quoteAuthor: string;
+		availability: string;
 		soundOn: string;
 		soundOff: string;
 	};

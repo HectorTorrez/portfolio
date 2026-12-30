@@ -136,7 +136,16 @@ export function EditorialTabs({
 									: "font-normal text-text-faint hover:text-text-primary"
 							}`}
 						>
-							{tab.label}
+							{/* Hidden medium-weight copy reserves the active width, so tabs never shift */}
+							<span className="inline-grid">
+								<span className="col-start-1 row-start-1">{tab.label}</span>
+								<span
+									aria-hidden
+									className="invisible col-start-1 row-start-1 font-medium"
+								>
+									{tab.label}
+								</span>
+							</span>
 						</button>
 					);
 				})}
