@@ -85,7 +85,7 @@ export const portfolio: PortfolioContent = {
 		description:
 			"A place for teams to ask questions about their documents and find clear answers, with references to the original information.",
 		highlight:
-			"Semantic search with pgvector, inline source citations, and async document processing with Redis.",
+			"Semantic search with pgvector, inline source citations, and async document processing with a PostgreSQL-backed job queue.",
 		category: "Knowledge · AI",
 	},
 	projects: [

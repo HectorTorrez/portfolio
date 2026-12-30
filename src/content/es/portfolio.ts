@@ -89,7 +89,7 @@ export const portfolio: PortfolioContent = {
 		description:
 			"Un espacio donde los equipos pueden consultar sus documentos y encontrar respuestas claras, con referencias a la información original.",
 		highlight:
-			"Búsqueda semántica con pgvector, citas directas a fragmentos fuente y procesamiento asíncrono con Redis.",
+			"Búsqueda semántica con pgvector, citas directas a fragmentos fuente y procesamiento asíncrono con una cola de trabajos en PostgreSQL.",
 		category: "Conocimiento · IA",
 	},
 	projects: [
