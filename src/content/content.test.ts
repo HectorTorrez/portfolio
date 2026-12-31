@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { getContent } from "#/content";
@@ -40,6 +41,16 @@ describe("content", () => {
 				expect(project.stack.length).toBeGreaterThan(0);
 				expect(project.highlight.trim().length).toBeGreaterThan(0);
 			}
+		}
+	});
+
+	it("links an existing, distinct CV for every locale", () => {
+		const resumes = locales.map(
+			(locale) => getContent(locale).portfolio.links.resume,
+		);
+		expect(new Set(resumes).size).toBe(locales.length);
+		for (const resume of resumes) {
+			expect(existsSync(`public${resume}`)).toBe(true);
 		}
 	});
 });

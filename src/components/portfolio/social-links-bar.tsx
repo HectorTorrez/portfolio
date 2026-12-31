@@ -286,7 +286,7 @@ export function SocialLinksBar({ onCopySound }: SocialLinksBarProps) {
 											? "HectorTorrez, github.com"
 											: previewId === "linkedin"
 												? "hector-torrez, linkedin.com"
-												: "hector-torrez-cv.pdf"}
+												: portfolio.links.resume.replace("/", "")}
 									</p>
 								</div>
 							</div>

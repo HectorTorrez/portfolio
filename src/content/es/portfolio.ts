@@ -122,5 +122,5 @@ export const portfolio: PortfolioContent = {
 			period: "2018 – 2020",
 		},
 	],
-	links: portfolioLinks,
+	links: { ...portfolioLinks, resume: "/hector-torrez-cv-es.pdf" },
 };
