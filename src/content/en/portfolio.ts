@@ -83,7 +83,7 @@ export const portfolio: PortfolioContent = {
 	featuredProject: {
 		...knowledgeHubProject,
 		description:
-			"A place for teams to ask questions about their documents and find clear answers, with references to the original information.",
+			"A place for teams to ask questions about their documents and find clear answers, with references to the original information. When the documents don't hold the answer, it says so.",
 		highlight:
 			"Semantic search with pgvector, inline source citations, and async document processing with a PostgreSQL-backed job queue.",
 		category: "Knowledge · AI",
