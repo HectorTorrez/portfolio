@@ -2,7 +2,7 @@ import type { PortfolioLinks } from "./types";
 
 export const portfolioSiteBase = {
 	url: "https://hectortorrez.com",
-	ogImage: "/og-image.png",
+	ogImage: "/og-image.png?v=2",
 } as const;
 
 export const portfolioLinks: PortfolioLinks = {
