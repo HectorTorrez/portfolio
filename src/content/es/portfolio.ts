@@ -87,7 +87,7 @@ export const portfolio: PortfolioContent = {
 	featuredProject: {
 		...knowledgeHubProject,
 		description:
-			"Un espacio donde los equipos pueden consultar sus documentos y encontrar respuestas claras, con referencias a la información original.",
+			"Un espacio donde los equipos pueden consultar sus documentos y encontrar respuestas claras, con referencias a la información original. Cuando los documentos no contienen la respuesta, lo indica.",
 		highlight:
 			"Búsqueda semántica con pgvector, citas directas a fragmentos fuente y procesamiento asíncrono con una cola de trabajos en PostgreSQL.",
 		category: "Conocimiento · IA",
