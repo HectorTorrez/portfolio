@@ -55,6 +55,28 @@ export const knowledgeHubProject = {
 	],
 } as const;
 
+export const traceBenchProject = {
+	name: "TraceBench",
+	slug: "tracebench",
+	url: "https://tracebench.hectortorrez.com/",
+	sources: [
+		{
+			kind: "source",
+			href: "https://github.com/HectorTorrez/tracebench",
+		},
+	],
+	stack: [
+		"Go",
+		"SQLite",
+		"React",
+		"TypeScript",
+		"TanStack Router",
+		"Tailwind CSS",
+		"Playwright",
+		"Docker",
+	],
+} as const;
+
 export const kiloraProject = {
 	name: "Kilora",
 	slug: "kilora",

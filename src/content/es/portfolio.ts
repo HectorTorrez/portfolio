@@ -6,6 +6,7 @@ import {
 	portfolioSiteBase,
 	portfolioSkillGroupsBase,
 	portfolioSkills,
+	traceBenchProject,
 } from "../shared";
 import type { PortfolioContent, PortfolioMeta, PortfolioSite } from "../types";
 
@@ -93,6 +94,14 @@ export const portfolio: PortfolioContent = {
 		category: "Conocimiento · IA",
 	},
 	projects: [
+		{
+			...traceBenchProject,
+			description:
+				"Un depurador con evaluaciones para agentes de IA. Reproduce una ejecución paso a paso, cambia el prompt justo donde falló y comprueba qué pruebas arregla o rompe ese cambio.",
+			highlight:
+				"Bifurcaciones que solo repiten los pasos posteriores al cambio, ingesta de trazas de OpenTelemetry y un único binario en Go con la app web, la API y el CLI para CI.",
+			category: "Desarrollo · IA",
+		},
 		{
 			...kiloraProject,
 			description:
