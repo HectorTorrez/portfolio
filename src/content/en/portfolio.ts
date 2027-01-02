@@ -6,6 +6,7 @@ import {
 	portfolioSiteBase,
 	portfolioSkillGroupsBase,
 	portfolioSkills,
+	traceBenchProject,
 } from "../shared";
 import type { PortfolioContent, PortfolioMeta, PortfolioSite } from "../types";
 
@@ -89,6 +90,14 @@ export const portfolio: PortfolioContent = {
 		category: "Knowledge · AI",
 	},
 	projects: [
+		{
+			...traceBenchProject,
+			description:
+				"A debugger and evals for AI agents. Replay a run step by step, change the prompt at the exact point where it went wrong, and see which tests the change fixes or breaks.",
+			highlight:
+				"Forks that rerun only the steps after the change, OpenTelemetry trace ingestion, and a single Go binary with the web app, API, and CLI for CI.",
+			category: "Developer tools · AI",
+		},
 		{
 			...kiloraProject,
 			description:
